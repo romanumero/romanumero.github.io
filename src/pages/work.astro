@@ -4,27 +4,41 @@ import Subscribe from '../components/Subscribe.astro';
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Work with me" description="Workshops, speaking and advisory for agency owners and their teams.">
+<Base title="Work with me" description="Partner with KORTX, or book Damon Henry for executive workshops, speaking, and advisory.">
 	<div class="wrap">
 		<header class="head">
 			<div class="eyebrow">Work with me</div>
-			<h1>Bring these ideas <span class="hl">into your agency.</span></h1>
-			<p>The essays are free and always will be. If you want help putting them into practice with your team, here’s how I work.</p>
+			<h1>Plug into the systems—or <span class="hl">build them with your team.</span></h1>
+			<p>The essays on this site document how we engineer KORTX as a tech-enabled operating company. If you want those capabilities inside your agency without building an engineering and data science organization from scratch, start with KORTX.</p>
 		</header>
 
-		<section class="section" id="workshops">
-			<div class="section-head"><h2>Workshops &amp; speaking</h2></div>
+		<section class="section kortx" id="kortx">
+			<div class="section-head"><h2>Partner with KORTX</h2><span>The Agency API</span></div>
 			<div class="ws">
-				<p>Half-day working sessions for agency teams, industry associations and conferences. Popular topics: building your first AI eval, planning your first geo test, and mapping your agency’s workflows for automation.</p>
-				<ContactButton label="Ask about dates" subject="Workshop / speaking inquiry" />
+				<div class="copy">
+					<p>Since 2014, <a href="https://www.kortx.io">KORTX</a> has partnered with more than 350 agencies and managed over $300 million in media. We operate as an extension of your agency—combining long-tenured media and analytics teams with our own operating software, pre-launch and in-flight verification gates, and calibrated measurement (from server-side attribution to geo holdouts and MMM).</p>
+					<p>You keep the client relationship and improve your operating margins; our systems and team handle the execution and proof.</p>
+				</div>
+				<div class="actions">
+					<a class="btn" href="https://www.kortx.io">Visit kortx.io →</a>
+					<ContactButton label="Talk about a partnership" subject="KORTX partnership inquiry" />
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="workshops">
+			<div class="section-head"><h2>Keynotes &amp; executive workshops</h2></div>
+			<div class="ws">
+				<p>Half-day working sessions and keynotes for agency leadership teams, industry associations, and operating summits. Popular topics: engineering operating leverage with AI and deterministic software, designing your first AI eval and confidence router, and implementing the MAGIC measurement ladder.</p>
+				<ContactButton label="Ask about dates" subject="Keynote / workshop inquiry" />
 			</div>
 		</section>
 
 		<section class="section" id="advisory">
-			<div class="section-head"><h2>Advisory</h2></div>
+			<div class="section-head"><h2>Executive advisory</h2></div>
 			<div class="ws">
-				<p>I take a small number of ongoing advisory engagements with agency owners working through AI, automation and measurement. For hands-on media and measurement work, my team at <a href="https://www.kortx.io">KORTX</a> does it with you.</p>
-				<ContactButton label="Start a conversation" subject="Advisory inquiry" />
+				<p>I take a small number of advisory engagements with agency CEOs and private equity operating partners working through product architecture, AI unit economics, and measurement transformation.</p>
+				<ContactButton label="Start a conversation" subject="Executive advisory inquiry" />
 			</div>
 		</section>
 
@@ -32,8 +46,8 @@ import Base from '../layouts/Base.astro';
 			<div>
 				<div class="eyebrow">Considering · not scheduled</div>
 				<h2>The AI-Ready Agency</h2>
-				<p>I’m considering a small cohort: four weeks with a group of agency owners, each rebuilding one real workflow in their agency. Where AI fits, how to test that it’s right, and how to prove it moved a number the client cares about.</p>
-				<p>It runs only if enough people want it. If you would, tell me below.</p>
+				<p>I’m considering a small executive cohort: four weeks with a group of agency owners, each re-architecting one core workflow in their business—separating deterministic rules from AI reading, building an evaluation set, and tying the result to unit economics.</p>
+				<p>It runs only if enough owners want it. If you would, tell me below.</p>
 			</div>
 			<Subscribe heading="I’d join this" blurb="You’ll hear if and when it runs, before anyone else. No other emails from this list." form="cohort" cta="I’m interested" />
 		</section>
@@ -49,5 +63,7 @@ import Base from '../layouts/Base.astro';
 	.cohort p { font: 18px/1.6 var(--serif); color: var(--s4); }
 	.ws { display: flex; gap: 32px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 	.ws p { font: 18px/1.6 var(--serif); color: var(--s4); max-width: 640px; margin: 0; }
+	.copy { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+	.actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 	@media (max-width: 860px) { .cohort { grid-template-columns: 1fr; } }
 </style>

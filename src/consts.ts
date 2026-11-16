@@ -1,9 +1,9 @@
 export const SITE = {
 	title: 'Engineering the Modern Agency',
 	description:
-		'Practical notes on AI, automation, measurement and leadership for agency owners, by Damon Henry.',
+		'Practical notes on building a tech-enabled operating company—AI, software, measurement, and operating leverage—by Damon Henry, Founder & CEO of KORTX.',
 	author: 'Damon Henry',
-	authorRole: 'Founder, KORTX',
+	authorRole: 'Founder & CEO, KORTX',
 	// Kit form IDs (Kit → Grow → Landing Pages & Forms → open a form → the number in its URL).
 	// Each form redirects to /thanks/?list=… after signup (set in the form's Settings in Kit).
 	// While an ID is empty, that signup falls back to an email link.
