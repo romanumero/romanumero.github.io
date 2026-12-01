@@ -1,0 +1,120 @@
+---
+title: "Vibes Are Not a Test Suite"
+description: "Off-the-shelf models are dumb about your business, lazy agent builds fail quietly, and shipping AI without evals is just pushing untested code to production."
+date: 2026-12-01
+track: evals
+format: essay
+part: 2
+---
+
+import EvalLoop from '@components/explainers/EvalLoop.astro';
+import Monday from '@components/Monday.astro';
+
+Imagine a senior engineer walking into a sprint review and announcing they rewrote the billing system, deleted the unit tests, tried three invoices by hand, and decided it "felt pretty solid." You'd revoke their deploy access before they finished the sentence.
+
+Now look at how almost every company ships AI agents.
+
+Someone writes a prompt on Tuesday, wires up a few tools on Wednesday, tests it on three clean examples on Thursday, and drops it into production on Friday. Zero regression tests. No baseline score. No way to tell if next week's prompt edit makes things better or quietly breaks a workflow nobody is watching.
+
+We have a century of engineering discipline for deterministic software and somehow threw all of it out the window the minute a system started answering in complete sentences.
+
+## Off-the-shelf models are dumb
+
+Let's get an uncomfortable truth out of the way: frontier models are astonishingly well-read and remarkably dumb about your business.
+
+Yes, they passed the bar exam. Yes, they can debug a Kubernetes cluster and summarize a 200-page SEC filing in seconds. They also have no idea what your current rate card is, which client refuses to run on certain placements, why a campaign pacing 15% under during a holiday week is intentional, or which three exceptions every veteran on your team knows without checking a wiki.
+
+An off-the-shelf model is a hyper-articulate intern who read the entire public internet and zero pages of your SOPs. Worse, it has the unshakable confidence of someone who has never once had to pay for a make-good. A good intern says, "I'm not sure, let me ask Sarah." A language model invents a plausible answer, formats it with bullet points, and hands it to your client with a smile.
+
+## Why most agentic tools suck
+
+Which brings us to the current wave of "agentic" tools — both the ones vendors are pitching you and the ones teams are cobbling together in-house. Most of them suck in production, and the reason is almost always the same lazy recipe:
+
+1. Grab an off-the-shelf frontier model.
+2. Paste 600 words of wishful thinking into a system prompt (*"Be accurate," "Double-check your math," "Never hallucinate"* — as if the model was planning to hallucinate until you asked nicely).
+3. Bolt on six API tools or MCP servers with minimal guardrails.
+4. Run it on three tidy, happy-path examples where the inputs are clean and nothing weird happens.
+5. Declare victory and ship it.
+
+In the real world, that setup falls apart fast.
+
+First, **error rates compound**. An agent that gets each step right 95% of the time sounds impressive in a slide deck. Chain ten tool calls together and 0.95¹⁰ puts you at 60%. Four out of ten runs go off the rails.
+
+Second, **agents fail quietly and politely**. Regular code is rude when it breaks — it throws an exception, turns the dashboard red, and pages somebody. An agent passes a slightly mangled filter to an API, gets back half the rows it expected, shrugs, and writes a crisp executive summary about a number it just fabricated. As I wrote in [Easy to Build, Hard to Run](/essays/easy-to-build-hard-to-run/), instructions aren't controls. Writing "always check the flight dates" in a prompt does not guarantee the check happened.
+
+Third, **you can't improve what you can't measure**. Someone edits two sentences in the prompt to fix a bug from Monday. Did it actually fix the bug? Did it break three other edge cases that used to work? What happened when the model provider pushed a silent update last night? Without evals, every change is blindfolded surgery. You're not engineering an agent; you're shaking a Magic 8-Ball and hoping the phrasing improves.
+
+## Evals are just tests for software that rolls dice
+
+"Evals" sounds like academic machine-learning jargon — or an excuse for a vendor to sell you a six-figure observability dashboard. It isn't.
+
+<mark>Evals are unit and integration tests for probabilistic software.</mark>
+
+If you understand why software teams write tests before refactoring code, you already understand why AI systems need evals. The mechanics are slightly different because the outputs aren't strictly deterministic, but the job is identical: define what "working" looks like on real inputs, run the check automatically on every change, and stop regressions before they reach a user.
+
+| | Traditional code tests | AI evals |
+|---|---|---|
+| **What you're testing** | Deterministic logic (`f(x) === y`) | Prompts, retrieval, tool calls, and model behavior |
+| **How it fails** | Loudly (exceptions, crashes, wrong type) | Quietly (plausible, fluent, wrong) |
+| **What breaks it** | Code changes, dependency updates | Prompt edits, tool tweaks, model updates, messy inputs |
+| **Hard rules** | Unit and schema assertions | Code-based checks (JSON, IDs, math, rate card) |
+| **Judgment calls** | Rarely needed | Calibrated LLM judges aligned to your domain experts |
+| **When a bug hits prod** | Write a regression test so it never returns | Add the trace to your eval set so it never returns |
+
+Notice that split between hard rules and judgment calls. A good eval suite doesn't throw another LLM at everything. Start with plain code checks: did it return valid JSON, pick a real geography ID, pull from the live rate card, call the right tool with valid arguments? Those are fast, cheap, and binary. Reserve LLM-as-a-judge checks for the parts that genuinely require reading — tone, summary accuracy, whether the recommendation actually addresses the brief — and only trust a judge after verifying it agrees with your own experts. (It's the same calibration rule I flagged in [the Jev post](/essays/jev-cant-write-a-sentence/): no score is worth trusting until you test it on your own data.)
+
+<EvalLoop />
+
+Once that loop exists, the entire game changes. You can swap models to cut costs by 80% and *know* within ten minutes whether quality held. You can tighten a prompt without praying you didn't break last month's edge cases. And every time a real bug slips through, it earns a permanent seat in the test suite.
+
+## Look at your data first (Hamel's rule)
+
+Nobody has done more to pull evals out of ivory-tower theory and into practical product engineering than **Hamel Husain**. If your team is building anything with AI and hasn't read [Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/) and [A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/), stop what you're doing and send them the links.
+
+Hamel's core point is refreshingly blunt: most teams do evals backward. They buy a shiny evaluation platform on day one and turn on generic, off-the-shelf metrics — "coherence: 4.3/5," "faithfulness: 4.1/5," "helpfulness: 88%." Everyone stares at a green dashboard while users quietly abandon the tool.
+
+Those generic scores are theater. They measure what's easy for a vendor to package, not what's broken in your product.
+
+Hamel's antidote is embarrassingly unglamorous: **look at your data**. Pull 50 to 100 real traces from your actual workflow. Read them yourself. Write plain-English notes on every failure (*"invented a CPM," "ignored the client's excluded markets," "called the reporting tool with last year's dates"*). Group those notes into a handful of real failure categories, count how often each one happens, and build your evals specifically to catch *those* failures.
+
+Error analysis beats vibes every time, and it beats generic dashboards too. Ten minutes into reading real traces, you stop guessing why your agent feels flaky — the top three failure modes jump off the page.
+
+## The hardest part isn't building evals. It's convincing anyone to care.
+
+If evals are this obvious, why are almost no teams doing them? Because convincing people to invest in evals is a two-front war, and both sides have great excuses.
+
+**Why engineers resist evals.** Software engineers are trained to love clean, binary logic. `assert(total == 42)` feels like real engineering. Sitting in a spreadsheet reading 80 messy transcripts and arguing about whether an AI summary is "pass" or "fail" feels like manual QA drudgery.
+
+So engineers dodge the boring work in two predictable ways. Either they spend three weeks over-engineering an abstract evaluation framework before looking at a single real output, or they shrug and say, *"We'll just wait for the next frontier model — it'll probably fix this."* Spoiler: the next frontier model will be even better at Olympiad math and will still happily invent a line item on your client's insertion order.
+
+**Why non-engineers resist evals.** To an ops lead, product owner, or executive, "we need a week to build evals" sounds like engineers inventing invisible plumbing for a tool that already worked in yesterday's meeting. There's no new button to show clients. No shiny feature for the quarterly update. Just "trust us, we're testing it."
+
+Worse, non-engineers assume evals are an engineering chore — when the truth is the exact opposite. **An engineer can build the test harness, but they cannot tell you whether a media plan, an intake summary, or a client email is actually good.** Only the domain expert knows what "good" looks like. If ops and leadership don't put their judgment into the eval set, engineering is flying blind — and non-engineers aren't saving time by skipping evals. They're signing up to manually double-check every AI output forever, or quietly outsourcing QA to their clients.
+
+<mark>Skipping evals doesn't eliminate QA. It just moves QA to your clients.</mark>
+
+So how do you get both sides on board? Hamel gives the best advice I've heard on this: **stop trying to sell your team on "evals."**
+
+Nobody wakes up excited to adopt an "evaluation methodology." Don't schedule a slide deck about why evals matter. Just grab 50 real runs from your existing AI workflow, spend two hours marking pass or fail, tally the top failure modes, and put the ugliness on one screen at Monday's meeting.
+
+When an engineer sees that the agent silently mangled 14 out of 50 tool calls, they suddenly want a CI gate so they stop getting dragged into fire drills. When an ops leader sees the exact mistakes that almost went out to a client, they suddenly want a score before anything ships. Nothing sells evals faster than 50 real traces.
+
+## The moat isn't the model
+
+Every agency and software company on earth has API access to the exact same frontier models at roughly the exact same price per token. The model is a utility. Calling it with a clever prompt isn't a competitive advantage; it's a weekend project.
+
+What separates an AI system you can run a real business on from another flaky agent everyone stops using by month two is whether you've done the unglamorous work: capturing your domain's failure modes, turning them into repeatable tests, and refusing to ship blind.
+
+Write the tests. Read the traces. Leave the vibes for the pitch deck.
+
+<Monday>
+1. Pick one AI workflow or agent your team already uses — especially one people still feel nervous about.
+2. Pull the last 50 real inputs and outputs into a single spreadsheet. Don't cherry-pick the pretty ones.
+3. Have the person who actually owns the work mark each output **Pass** or **Fail**, with one short note on why every failure failed.
+4. Group the failure notes into 3–5 buckets and count them. Turn the deterministic ones (format, IDs, math, live data) into code checks first.
+5. Run those checks before your next prompt edit or model swap — and add every future production bug straight into the sheet.
+</Monday>
+
+---
+
+**Sources:** [Hamel Husain: Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/) · [Hamel Husain: A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/) · [Hamel Husain & Shreya Shankar: AI Evals FAQ](https://hamel.dev/blog/posts/evals-faq/)

@@ -1,0 +1,429 @@
+---
+// Static figure: contrasts "shipping on vibes" against a real eval loop,
+// showing how error analysis feeds automated checks that gate every prompt, tool, or model change.
+interface Step {
+	num: string;
+	title: string;
+	who: string;
+	detail: string;
+}
+interface Props {
+	caption?: string;
+}
+const {
+	caption = 'Illustrative pass rates. Evals are just a test suite for software that can’t be trusted to fail loudly.',
+} = Astro.props;
+
+const evalSteps: Step[] = [
+	{
+		num: '01',
+		title: 'Read real traces',
+		who: 'Domain expert',
+		detail: 'Pull 50–100 actual inputs and agent outputs from your own workflows, not three clean demo prompts.',
+	},
+	{
+		num: '02',
+		title: 'Name the failures',
+		who: 'Domain expert + Eng',
+		detail: 'Tag how it actually broke: stale rates, invented fields, wrong tool call, skipped constraint.',
+	},
+	{
+		num: '03',
+		title: 'Encode the checks',
+		who: 'Engineering',
+		detail: 'Deterministic code checks for hard rules; calibrated LLM judges aligned to your expert’s pass/fail calls.',
+	},
+	{
+		num: '04',
+		title: 'Gate every change',
+		who: 'Automated CI',
+		detail: 'Run the suite on every prompt edit, tool update, or model swap before anything touches production.',
+	},
+];
+
+const diffRows = [
+	{ check: 'Valid geo & budget schema', type: 'Code check', prev: '100%', next: '100%', status: 'pass' },
+	{ check: 'Uses current rate card', type: 'Code check', prev: '98%', next: '98%', status: 'pass' },
+	{ check: 'Selects right tool & args', type: 'Code check', prev: '94%', next: '79%', status: 'fail' },
+	{ check: 'Matches client brand tone', type: 'Calibrated judge', prev: '92%', next: '91%', status: 'pass' },
+];
+---
+<figure class="evalloop">
+	<section class="vibes" aria-label="Shipping on vibes">
+		<div class="band-head">
+			<span class="tag bad">Without evals</span>
+			<b>The Vibe-Check Loop</b>
+		</div>
+		<div class="vibe-flow">
+			<div class="vnode">Write prompt + bolt on tools</div>
+			<span class="arr" aria-hidden="true">→</span>
+			<div class="vnode">Try 3 clean examples</div>
+			<span class="arr" aria-hidden="true">→</span>
+			<div class="vnode">“Looks good to me”</div>
+			<span class="arr" aria-hidden="true">→</span>
+			<div class="vnode">Ship to production</div>
+			<span class="arr" aria-hidden="true">→</span>
+			<div class="vnode warn">Client finds the regression</div>
+		</div>
+		<p class="vibe-note">Every prompt tweak or model update is blindfolded surgery. You fix one bug and silently break two others.</p>
+	</section>
+
+	<section class="eval" aria-label="How an eval loop works">
+		<div class="band-head">
+			<span class="tag good">With evals</span>
+			<b>The Eval Loop (Tests for Probabilistic Software)</b>
+		</div>
+
+		<ol class="steps">
+			{evalSteps.map((s) => (
+				<li>
+					<div class="step-top">
+						<span class="num">{s.num}</span>
+						<small>{s.who}</small>
+					</div>
+					<h5>{s.title}</h5>
+					<p>{s.detail}</p>
+				</li>
+			))}
+		</ol>
+
+		<div class="gate">
+			<div class="gate-head">
+				<div>
+					<small>Example CI gate · Prompt edit v1.4</small>
+					<b>Suite caught a 15-point tool-calling regression before deploy</b>
+				</div>
+				<span class="verdict-pill">Deploy blocked</span>
+			</div>
+			<div class="diff" role="table" aria-label="Evaluation regression check">
+				<div class="drow dhead" role="row">
+					<span role="columnheader">Eval check</span>
+					<span role="columnheader">Type</span>
+					<span role="columnheader">v1.3</span>
+					<span role="columnheader">v1.4</span>
+				</div>
+				{diffRows.map((r) => (
+					<div class={`drow ${r.status}`} role="row">
+						<span class="chk" role="cell">{r.check}</span>
+						<span class="typ" role="cell">{r.type}</span>
+						<output role="cell">{r.prev}</output>
+						<output class="next" role="cell">
+							{r.next}
+							{r.status === 'fail' && <em class="delta"> -15%</em>}
+						</output>
+					</div>
+				))}
+			</div>
+		</div>
+
+		<div class="feedback">
+			<span>↺ Every production bug gets added to the dataset as a permanent regression test</span>
+		</div>
+	</section>
+
+	<figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+	.evalloop {
+		border: 1.5px solid var(--fg);
+		border-radius: 18px;
+		padding: 24px;
+		margin: 36px -40px;
+		font-family: var(--sans);
+	}
+	.band-head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		flex-wrap: wrap;
+		margin-bottom: 14px;
+	}
+	.band-head b {
+		font: 600 18px/1.2 var(--display);
+	}
+	.tag {
+		display: inline-block;
+		font: 600 10.5px var(--mono);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		padding: 3px 8px;
+		border-radius: 999px;
+	}
+	.tag.bad {
+		border: 1px dashed var(--s3);
+		color: var(--s3);
+	}
+	.tag.good {
+		background: var(--acc);
+		color: var(--acc-ink);
+	}
+
+	/* Top contrast band: shipping on vibes */
+	.vibes {
+		background: var(--s1);
+		border-radius: 12px;
+		padding: 16px 18px;
+		margin-bottom: 22px;
+	}
+	.vibe-flow {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	.vnode {
+		flex: 1 1 120px;
+		background: var(--bg);
+		border: 1px solid var(--s2);
+		border-radius: 8px;
+		padding: 9px 11px;
+		font: 500 13px/1.3 var(--sans);
+		color: var(--s4);
+		text-align: center;
+	}
+	.vnode.warn {
+		border: 1.5px dashed var(--fg);
+		color: var(--fg);
+		font-weight: 600;
+	}
+	.arr {
+		color: var(--s3);
+		font: 600 14px var(--sans);
+		flex: none;
+	}
+	.vibe-note {
+		font: 13px/1.45 var(--sans) !important;
+		color: var(--s3);
+		margin: 12px 0 0 !important;
+	}
+
+	/* Main section: the eval loop */
+	.steps {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 12px;
+		list-style: none;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+	.steps li {
+		position: relative;
+		border: 1px solid var(--s2);
+		border-radius: 12px;
+		padding: 14px;
+		margin: 0 !important;
+		background: var(--bg);
+	}
+	.steps li::marker {
+		content: none;
+	}
+	.steps li:not(:last-child)::after {
+		content: '→';
+		position: absolute;
+		right: -11px;
+		top: 16px;
+		font: 600 14px var(--sans);
+		color: var(--s3);
+		background: var(--bg);
+		line-height: 1;
+		padding: 2px 0;
+		z-index: 1;
+	}
+	.steps li:last-child {
+		background: var(--mark);
+		border-color: transparent;
+	}
+	.step-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 8px;
+		margin-bottom: 8px;
+	}
+	.num {
+		font: 700 13px var(--mono);
+		color: var(--fg);
+	}
+	.step-top small {
+		font: 600 10.5px var(--mono);
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--s3);
+	}
+	.steps li:last-child .step-top small {
+		color: var(--s4);
+	}
+	.steps h5 {
+		font: 600 16px/1.2 var(--display);
+		margin: 0 0 6px;
+	}
+	.steps p {
+		font: 13.5px/1.45 var(--sans) !important;
+		color: var(--s4);
+		margin: 0 !important;
+	}
+
+	/* CI Gate diff preview */
+	.gate {
+		margin-top: 16px;
+		border: 1.5px solid var(--fg);
+		border-radius: 12px;
+		padding: 16px 18px;
+		background: var(--bg);
+	}
+	.gate-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 12px;
+		flex-wrap: wrap;
+		margin-bottom: 12px;
+	}
+	.gate-head small {
+		display: block;
+		font: 600 11px var(--mono);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--s3);
+		margin-bottom: 3px;
+	}
+	.gate-head b {
+		font: 600 15.5px/1.3 var(--display);
+	}
+	.verdict-pill {
+		font: 600 11.5px var(--mono);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		background: var(--fg);
+		color: var(--on);
+		padding: 4px 10px;
+		border-radius: 6px;
+		white-space: nowrap;
+	}
+	.diff {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+	.drow {
+		display: grid;
+		grid-template-columns: 1.6fr 1fr 72px 110px;
+		gap: 12px;
+		align-items: center;
+		padding: 7px 10px;
+		border-radius: 6px;
+		font: 13.5px/1.35 var(--sans);
+	}
+	.drow.dhead {
+		font: 600 11px var(--mono);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--s3);
+		border-bottom: 1px solid var(--s2);
+		border-radius: 0;
+		padding-bottom: 6px;
+		margin-bottom: 4px;
+	}
+	.drow.fail {
+		background: color-mix(in srgb, var(--acc) 36%, var(--bg));
+		font-weight: 600;
+	}
+	.drow .typ {
+		font: 12px var(--mono);
+		color: var(--s3);
+	}
+	.drow.fail .typ {
+		color: var(--fg);
+	}
+	.drow output {
+		font: 500 13px var(--mono);
+		text-align: right;
+	}
+	.drow.dhead span:nth-child(3),
+	.drow.dhead span:nth-child(4) {
+		text-align: right;
+	}
+	.delta {
+		font-style: normal;
+		font-weight: 700;
+		background: var(--fg);
+		color: var(--on);
+		padding: 1px 5px;
+		border-radius: 4px;
+		font-size: 11px;
+		margin-left: 4px;
+	}
+
+	/* Feedback loop line */
+	.feedback {
+		margin: 10px 12px 6px;
+		border: 1.5px dashed var(--s2);
+		border-top: 0;
+		border-radius: 0 0 12px 12px;
+		height: 24px;
+		position: relative;
+	}
+	.feedback span {
+		position: absolute;
+		left: 50%;
+		bottom: -9px;
+		transform: translateX(-50%);
+		background: var(--bg);
+		padding: 0 10px;
+		font: 12px var(--mono);
+		color: var(--s3);
+		white-space: nowrap;
+	}
+
+	figcaption {
+		font: 12px var(--mono);
+		color: var(--s3);
+		margin-top: 20px;
+	}
+
+	@media (max-width: 860px) {
+		.evalloop {
+			margin: 32px 0;
+			padding: 18px;
+		}
+		.vibe-flow {
+			flex-direction: column;
+			align-items: stretch;
+		}
+		.arr {
+			text-align: center;
+			transform: rotate(90deg);
+		}
+		.steps {
+			grid-template-columns: 1fr;
+		}
+		.steps li:not(:last-child)::after {
+			content: '↓';
+			right: auto;
+			left: 18px;
+			top: auto;
+			bottom: -13px;
+		}
+		.drow {
+			grid-template-columns: 1fr 56px 96px;
+			gap: 8px;
+		}
+		.drow .typ,
+		.drow.dhead span:nth-child(2) {
+			display: none;
+		}
+		.feedback {
+			height: auto;
+			border: 0;
+			margin: 14px 0 0;
+		}
+		.feedback span {
+			position: static;
+			transform: none;
+			display: block;
+			padding: 0;
+			white-space: normal;
+		}
+	}
+</style>
