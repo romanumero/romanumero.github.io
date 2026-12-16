@@ -33,7 +33,11 @@
 .lab output { font: 600 13.5px var(--mono); text-align: right; }
 .lab input[type=range] { width: 100%; accent-color: var(--fg); }
 .lab .row input[type=range] { grid-column: 2 / 3; margin: -5px 0 3px; }
-.lab .verdict { margin-top: 16px; padding: 14px 16px; border-radius: var(--r-md); background: color-mix(in srgb, var(--acc) 32%, var(--bg)); border-left: 3px solid var(--acc); color: var(--fg); font-size: 14.5px; line-height: 1.5; }
+.lab .verdict { margin-top: 16px; padding: 14px 16px; border-radius: var(--r-md); background: color-mix(in srgb, var(--acc) 28%, var(--bg)); border-left: 3px solid var(--acc); color: var(--fg); font-size: 14.5px; line-height: 1.5; }
+:root[data-theme='dark'] .lab .verdict { background: color-mix(in srgb, var(--acc) 11%, var(--bg)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lab .verdict { background: color-mix(in srgb, var(--acc) 11%, var(--bg)); }
+}
 .lab .verdict b { font-weight: 700; }
 .lab .curve { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; }
 .lab svg { width: 100%; height: auto; display: block; }
@@ -66,7 +70,11 @@
 .lab .levels .L { font: 700 30px/1 var(--display); }
 .lab .levels small { display: block; font: 500 11px var(--mono); color: var(--s3); }
 .lab .levels b { font: 600 16px var(--display); }
-.lab .levels .on { background: color-mix(in srgb, var(--acc) 36%, var(--bg)); border-radius: var(--r-sm); }
+.lab .levels .on { background: color-mix(in srgb, var(--acc) 32%, var(--bg)); border-radius: var(--r-sm); }
+:root[data-theme='dark'] .lab .levels .on { background: color-mix(in srgb, var(--acc) 16%, var(--bg)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lab .levels .on { background: color-mix(in srgb, var(--acc) 16%, var(--bg)); }
+}
 .lab .levels .off { opacity: .45; }
 .lab .card { border: 1px solid var(--s2); border-radius: var(--r-lg); padding: 18px; background: var(--bg); }
 .lab .card h5 { font: 600 19px/1.25 var(--display); margin: 4px 0 8px; }
@@ -94,7 +102,7 @@
 .lab .ranges { font-size: 14px; }
 .lab .rg { display: grid; grid-template-columns: 110px 1fr 120px; gap: 12px; align-items: center; margin: 14px 0; }
 .lab .rg .axis { position: relative; height: 24px; }
-.lab .rg .axis::before { content: ''; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--s1); }
+.lab .rg .axis::before { content: ''; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--s2); opacity: 0.6; }
 .lab .rg .band { position: absolute; top: 7px; height: 10px; border-radius: var(--r-sm); background: var(--s2); transition: left .8s cubic-bezier(.2,.8,.2,1), width .8s cubic-bezier(.2,.8,.2,1), background .4s; }
 .lab .rg .dot { position: absolute; top: 3px; width: 16px; height: 16px; margin-left: -8px; border-radius: var(--r-sm); background: var(--fg); border: 2px solid var(--bg); transition: left .8s cubic-bezier(.2,.8,.2,1); }
 .lab .calibrated .band { background: var(--acc); }

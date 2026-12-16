@@ -75,7 +75,7 @@ export default function BudgetSplit({ budget = 200, start = 140, channels = DEFA
 					<line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke="var(--s2)" />
 					{ticks.map((r) => (
 						<g key={r}>
-							<line x1={L} x2={W - R} y1={Y(r)} y2={Y(r)} stroke="var(--s1)" />
+							<line x1={L} x2={W - R} y1={Y(r)} y2={Y(r)} stroke="var(--s2)" strokeOpacity={0.5} />
 							<text x={L - 6} y={Y(r) + 4} textAnchor="end">${r}K</text>
 						</g>
 					))}

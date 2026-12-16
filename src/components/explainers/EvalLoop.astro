@@ -328,8 +328,16 @@ const diffRows = [
 		margin-bottom: 4px;
 	}
 	.drow.fail {
-		background: color-mix(in srgb, var(--acc) 36%, var(--bg));
+		background: color-mix(in srgb, var(--acc) 32%, var(--bg));
 		font-weight: 600;
+	}
+	:global(:root[data-theme='dark']) .drow.fail {
+		background: color-mix(in srgb, var(--acc) 14%, var(--bg));
+	}
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme='light'])) .drow.fail {
+			background: color-mix(in srgb, var(--acc) 14%, var(--bg));
+		}
 	}
 	.drow .typ {
 		font: 12px var(--mono);
