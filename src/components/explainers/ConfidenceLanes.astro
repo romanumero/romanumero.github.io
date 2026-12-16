@@ -62,11 +62,11 @@ const {
 	<figcaption>{caption}</figcaption>
 </figure>
 <style>
-	.lanes { border: 1.5px solid var(--fg); border-radius: 18px; padding: 24px; margin: 36px -40px; font-family: var(--sans); }
-	.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-	.lane { border-radius: 12px; padding: 16px; border: 1px solid var(--s2); }
-	.l0 { background: var(--mark); border-color: transparent; }
-	.l1 { background: var(--s1); border-color: var(--s1); }
+	.lanes { border: 1px solid var(--s2); border-radius: var(--r-lg); padding: 24px; margin: 36px -40px; font-family: var(--sans); background: var(--card-bg); }
+	.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+	.lane { border-radius: var(--r-md); padding: 16px; border: 1px solid var(--s2); background: var(--bg); }
+	.l0 { background: var(--mark); border-color: var(--acc); }
+	.l1 { background: var(--s1); border-color: var(--s2); }
 	small { display: block; font: 600 12px var(--mono); color: var(--s4); margin: 0 0 4px; }
 	h5 { font: 600 19px/1.2 var(--display); margin: 0 0 6px; }
 	.what { font: 13.5px/1.45 var(--sans) !important; color: var(--s4); margin: 0 0 12px !important; }

@@ -8,8 +8,8 @@ const { title = 'What to do Monday' } = Astro.props;
 	<slot />
 </aside>
 <style>
-	.monday { background: var(--s1); border-radius: 16px; padding: 26px 28px; margin: 40px 0; }
-	h4 { font: 600 12px var(--display); letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 12px; }
+	.monday { background: var(--card-bg); border: 1px solid var(--s2); border-radius: var(--r-lg); box-shadow: inset 3px 0 0 var(--fg); padding: 24px 26px; margin: 40px 0; }
+	h4 { font: 600 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 12px; color: var(--s3); }
 	.monday :global(ol), .monday :global(ul) { margin: 0; padding-left: 20px; font: 16px/1.6 var(--sans) !important; }
 	.monday :global(li) { margin: 6px 0; }
 	.monday :global(p) { font: 16px/1.6 var(--sans) !important; margin: 0 !important; }

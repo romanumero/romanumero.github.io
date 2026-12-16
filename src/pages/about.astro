@@ -44,11 +44,11 @@ const investments = [
 <style>
 	.col { max-width: 720px; padding-top: 64px; padding-bottom: 64px; }
 	.intro { display: grid; grid-template-columns: 176px 1fr; gap: 32px; align-items: center; margin-bottom: 32px; }
-	.intro :global(.photo) { width: 176px; height: 176px; border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(1.05); box-shadow: 0 0 0 6px var(--acc); }
+	.intro :global(.photo) { width: 176px; height: 176px; border-radius: var(--r-lg); object-fit: cover; filter: grayscale(1) contrast(1.05); border: 1px solid var(--fg); box-shadow: 5px 5px 0 var(--acc); }
 	h1 { font: 500 clamp(32px, 4.2vw, 44px)/1.08 var(--serif); letter-spacing: -0.02em; margin: 12px 0 0; text-wrap: balance; }
-	.prose p { font: 20px/1.65 var(--serif); margin: 0 0 20px; }
+	.prose p { font: 20px/1.68 var(--serif); margin: 0 0 20px; }
 	.prose a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
-	h2 { font: 600 13px var(--display); letter-spacing: 0.14em; text-transform: uppercase; margin: 48px 0 12px; }
+	h2 { font: 600 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; margin: 48px 0 12px; color: var(--s3); }
 	.inv { list-style: none; padding: 0; margin: 0; }
 	.inv li { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--s2); font: 16px/1.5 var(--sans); }
 	.inv a { font: 500 19px var(--serif); }

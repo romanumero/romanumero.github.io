@@ -1,21 +1,29 @@
-/* Highlighter palette: one ink family plus a single marker yellow.
-   The yellow is used as a *behavior* (highlighting what matters), not decoration. */
+/* Omarchy Hybrid palette: editorial serif prose on crisp structural chrome,
+   with one semantic marker yellow accent and first-class dark mode. */
 :root {
-	--bg: #f3f1ed;
-	--s1: #e7e4de;
-	--s2: #c9c4bb;
-	--s3: #7d786f;
-	--s4: #4d4a45;
-	--fg: #1b1a18;
-	--on: #f3f1ed;
+	--bg: #f4f2ee;
+	--s1: #eae7e0;
+	--s2: #cbc6bc;
+	--s3: #68635b;
+	--s4: #3f3c37;
+	--fg: #161614;
+	--on: #f4f2ee;
 	--acc: #ffe14d;
-	--acc-ink: #1b1a18;
+	--acc-ink: #161614;
 	--mark: #ffe14d;
+	--card-bg: transparent;
+	--panel-bg: #14161a;
+	--panel-fg: #eceef2;
+	--panel-border: #161614;
 
 	--serif: var(--font-serif), Georgia, serif;
 	--display: var(--font-display), system-ui, sans-serif;
 	--sans: var(--font-sans), system-ui, sans-serif;
 	--mono: var(--font-mono), ui-monospace, monospace;
+
+	--r-sm: 2px;
+	--r-md: 3px;
+	--r-lg: 4px;
 
 	--wrap: 1080px;
 	--gutter: 32px;
@@ -24,26 +32,38 @@
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
-		--bg: #121417;
-		--s1: #1c1e22;
-		--s2: #33363c;
-		--s3: #868b94;
-		--s4: #bdc0c6;
-		--fg: #edeef0;
-		--on: #121417;
-		--mark: rgb(255 225 77 / 0.32);
+		--bg: #0f1115;
+		--s1: #161920;
+		--s2: #282d38;
+		--s3: #8891a2;
+		--s4: #c4cad6;
+		--fg: #eef0f4;
+		--on: #0f1115;
+		--acc: #f5d547;
+		--acc-ink: #0f1115;
+		--mark: rgb(245 213 71 / 0.24);
+		--card-bg: #13161c;
+		--panel-bg: #141820;
+		--panel-fg: #eef0f4;
+		--panel-border: #2e3442;
 		color-scheme: dark;
 	}
 }
 :root[data-theme='dark'] {
-	--bg: #121417;
-	--s1: #1c1e22;
-	--s2: #33363c;
-	--s3: #868b94;
-	--s4: #bdc0c6;
-	--fg: #edeef0;
-	--on: #121417;
-	--mark: rgb(255 225 77 / 0.32);
+	--bg: #0f1115;
+	--s1: #161920;
+	--s2: #282d38;
+	--s3: #8891a2;
+	--s4: #c4cad6;
+	--fg: #eef0f4;
+	--on: #0f1115;
+	--acc: #f5d547;
+	--acc-ink: #0f1115;
+	--mark: rgb(245 213 71 / 0.24);
+	--card-bg: #13161c;
+	--panel-bg: #141820;
+	--panel-fg: #eef0f4;
+	--panel-border: #2e3442;
 	color-scheme: dark;
 }
 
@@ -78,9 +98,9 @@ textarea {
 	color: inherit;
 }
 :focus-visible {
-	outline: 2px solid var(--fg);
-	outline-offset: 3px;
-	border-radius: 4px;
+	outline: 2px solid var(--acc);
+	outline-offset: 2px;
+	border-radius: var(--r-sm);
 }
 
 .wrap {
@@ -96,38 +116,47 @@ textarea {
 
 /* ---------- shared atoms ---------- */
 .eyebrow {
-	font: 600 12px var(--display);
-	letter-spacing: 0.16em;
+	font: 600 11px var(--mono);
+	letter-spacing: 0.11em;
 	text-transform: uppercase;
 	color: var(--s3);
 }
 .btn {
-	font: 600 14px var(--sans);
+	font: 600 12.5px var(--mono);
+	letter-spacing: 0.02em;
 	background: var(--fg);
 	color: var(--on);
-	border: 0;
-	border-radius: 8px;
-	padding: 11px 18px;
+	border: 1px solid var(--fg);
+	border-radius: var(--r-md);
+	padding: 9px 15px;
 	cursor: pointer;
 	white-space: nowrap;
 	text-decoration: none;
 	display: inline-block;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .btn.acc {
 	background: var(--acc);
 	color: var(--acc-ink);
+	border-color: var(--acc);
 }
 .btn.line {
 	background: transparent;
 	color: var(--fg);
-	box-shadow: inset 0 0 0 1.5px var(--fg);
+	border: 1px solid var(--fg);
+	box-shadow: none;
+}
+.btn.line:hover {
+	background: var(--s1);
 }
 .fmt {
-	font: 500 12px var(--sans);
+	font: 500 11px var(--mono);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
 	color: var(--s4);
 	border: 1px solid var(--s2);
-	border-radius: 999px;
-	padding: 3px 10px;
+	border-radius: var(--r-sm);
+	padding: 3px 8px;
 	white-space: nowrap;
 }
 .fmt.interactive {
@@ -159,15 +188,28 @@ mark,
 	flex-wrap: wrap;
 }
 .section-head h2 {
-	font: 600 13px var(--display);
-	letter-spacing: 0.14em;
+	font: 600 12px var(--mono);
+	letter-spacing: 0.12em;
 	text-transform: uppercase;
 	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.sec-idx {
+	color: var(--s3);
+	font-weight: 500;
 }
 .section-head a,
 .section-head span {
-	font: 500 14px var(--sans);
+	font: 500 12px var(--mono);
 	color: var(--s3);
+	text-decoration: none;
+}
+.section-head a:hover {
+	color: var(--fg);
+	text-decoration: underline;
+	text-underline-offset: 4px;
 }
 
 .sr-only {

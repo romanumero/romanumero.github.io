@@ -17,20 +17,82 @@ const path = Astro.url.pathname;
 		<ul>
 			{links.map((l) => <li><a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
 		</ul>
-		<a class="btn acc" href="/#subscribe">Subscribe</a>
+		<div class="actions">
+			<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme">
+				<span class="glyph" aria-hidden="true">◐</span>
+				<span class="label">Theme</span>
+			</button>
+			<a class="btn acc" href="/#subscribe">Subscribe</a>
+		</div>
 	</nav>
 </header>
 
+<script>
+	const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+	if (btn) {
+		const root = document.documentElement;
+		const glyph = btn.querySelector<HTMLElement>('.glyph')!;
+		const label = btn.querySelector<HTMLElement>('.label')!;
+		const mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+		const currentTheme = () => {
+			const explicit = root.dataset.theme;
+			if (explicit === 'dark' || explicit === 'light') return explicit;
+			return mq.matches ? 'dark' : 'light';
+		};
+
+		const sync = () => {
+			const theme = currentTheme();
+			const isDark = theme === 'dark';
+			glyph.textContent = isDark ? '☀' : '◐';
+			label.textContent = isDark ? 'Dark' : 'Light';
+			btn.setAttribute('aria-pressed', String(isDark));
+			btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+		};
+
+		btn.addEventListener('click', () => {
+			const next = currentTheme() === 'dark' ? 'light' : 'dark';
+			root.dataset.theme = next;
+			try {
+				localStorage.setItem('theme', next);
+			} catch {}
+			sync();
+		});
+
+		mq.addEventListener('change', () => {
+			if (!root.dataset.theme) sync();
+		});
+
+		sync();
+	}
+</script>
+
 <style>
-	nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid var(--s2); gap: 16px; }
-	.mark { display: flex; align-items: center; gap: 10px; font: 700 16px var(--display); text-decoration: none; letter-spacing: -0.01em; }
-	ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; font: 500 14px var(--sans); }
+	nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--s2); gap: 16px; }
+	.mark { display: flex; align-items: center; gap: 10px; font: 700 16px var(--display); text-decoration: none; letter-spacing: -0.015em; }
+	ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; font: 500 12.5px var(--mono); letter-spacing: 0.02em; }
 	ul a { color: var(--s4); text-decoration: none; }
 	ul a:hover, ul a[aria-current='page'] { color: var(--fg); }
-	ul a[aria-current='page'] { background: linear-gradient(transparent 60%, var(--mark) 60%); }
+	ul a[aria-current='page'] { background: linear-gradient(transparent 62%, var(--mark) 62%); }
+	.actions { display: flex; align-items: center; gap: 10px; }
+	.theme-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		background: transparent;
+		border: 1px solid var(--s2);
+		border-radius: var(--r-md);
+		padding: 8px 10px;
+		font: 500 12px var(--mono);
+		color: var(--s4);
+		cursor: pointer;
+		transition: border-color 0.15s, color 0.15s, background 0.15s;
+	}
+	.theme-toggle:hover { border-color: var(--fg); color: var(--fg); background: var(--s1); }
 	@media (max-width: 860px) {
 		nav { flex-wrap: wrap; }
-		ul { order: 3; width: 100%; gap: 18px; overflow-x: auto; }
+		ul { order: 3; width: 100%; gap: 16px; overflow-x: auto; }
 		.mark { font-size: 15px; }
+		.theme-toggle .label { display: none; }
 	}
 </style>

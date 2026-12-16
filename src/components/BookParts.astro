@@ -31,10 +31,10 @@ const drafted = (n: number) => essays.filter((e) => e.data.part === n && !e.data
 <style>
 	.parts { list-style: none; margin: 0; padding: 0; }
 	li { display: grid; grid-template-columns: 40px 1fr 120px; gap: 14px; padding: 14px 0; border-top: 1px solid var(--s2); align-items: center; }
-	.r { font: 600 15px var(--display); color: var(--s3); }
+	.r { font: 600 13px var(--mono); color: var(--s3); }
 	b { font: 500 19px var(--serif); display: block; }
 	span { font: 14px var(--sans); color: var(--s3); }
-	.prog { height: 6px; background: var(--s1); border-radius: 9px; overflow: hidden; }
-	.prog i { display: block; height: 100%; background: var(--acc); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 15%, transparent); border-radius: 9px; }
+	.prog { height: 6px; background: var(--s1); border: 1px solid var(--s2); border-radius: var(--r-sm); overflow: hidden; }
+	.prog i { display: block; height: 100%; background: var(--acc); border-radius: 0; }
 	@media (max-width: 860px) { li { grid-template-columns: 32px 1fr; } .prog { grid-column: 2; } }
 </style>

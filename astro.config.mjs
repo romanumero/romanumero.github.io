@@ -16,7 +16,7 @@ export default defineConfig({
 		{ provider: fontProviders.google(), name: 'Newsreader', cssVariable: '--font-serif', weights: [400, 500], styles: ['normal', 'italic'], fallbacks: ['Georgia', 'serif'] },
 		{ provider: fontProviders.google(), name: 'Space Grotesk', cssVariable: '--font-display', weights: [500, 600, 700], fallbacks: ['system-ui', 'sans-serif'] },
 		{ provider: fontProviders.google(), name: 'IBM Plex Sans', cssVariable: '--font-sans', weights: [400, 500, 600], fallbacks: ['system-ui', 'sans-serif'] },
-		{ provider: fontProviders.google(), name: 'IBM Plex Mono', cssVariable: '--font-mono', weights: [400, 500], fallbacks: ['ui-monospace', 'monospace'] },
+		{ provider: fontProviders.google(), name: 'JetBrains Mono', cssVariable: '--font-mono', weights: [400, 500, 600], fallbacks: ['ui-monospace', 'monospace'] },
 	],
 	// Keep links to the old MkDocs site working.
 	redirects: {

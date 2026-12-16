@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="en" data-dir="hybrid" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>damonhenry.com — Omarchy Styling Exploration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================================
+   DESIGN TOKENS — 3 DIRECTIONS x LIGHT / DARK
+   ============================================================================ */
+
+/* --- 1. CURRENT (Baseline damonhenry.com) --- */
+:root,
+[data-dir="current"][data-theme="light"] {
+  --bg: #f3f1ed;
+  --s1: #e7e4de;
+  --s2: #c9c4bb;
+  --s3: #706b63;
+  --s4: #4d4a45;
+  --fg: #1b1a18;
+  --on: #f3f1ed;
+  --acc: #ffe14d;
+  --acc-ink: #1b1a18;
+  --mark: #ffe14d;
+  --card-bg: color-mix(in srgb, var(--bg) 70%, var(--s1));
+  --panel-bg: var(--fg);
+  --panel-fg: var(--on);
+  --panel-border: var(--fg);
+
+  --serif: "Newsreader", Georgia, serif;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --body-font: var(--serif);
+  --h1-font: var(--serif);
+  --h2-font: var(--display);
+  --ui-meta-font: var(--display);
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+  --wrap: 1080px;
+  --gutter: 32px;
+  color-scheme: light;
+}
+
+[data-dir="current"][data-theme="dark"] {
+  --bg: #121417;
+  --s1: #1c1e22;
+  --s2: #33363c;
+  --s3: #8e939c;
+  --s4: #bdc0c6;
+  --fg: #edeef0;
+  --on: #121417;
+  --acc: #ffe14d;
+  --acc-ink: #121417;
+  --mark: rgb(255 225 77 / 0.30);
+  --card-bg: color-mix(in srgb, var(--bg) 65%, var(--s1));
+  --panel-bg: #1c1e22;
+  --panel-fg: #edeef0;
+  --panel-border: #33363c;
+  color-scheme: dark;
+}
+
+/* --- 2. OMARCHY HYBRID (Recommended: Editorial prose + Omarchy chrome) --- */
+[data-dir="hybrid"][data-theme="light"] {
+  --bg: #f4f2ee;
+  --s1: #eae7e0;
+  --s2: #cbc6bc;
+  --s3: #68635b;
+  --s4: #3f3c37;
+  --fg: #161614;
+  --on: #f4f2ee;
+  --acc: #ffe14d;
+  --acc-ink: #161614;
+  --mark: #ffe14d;
+  --card-bg: transparent;
+  --panel-bg: #14161a;
+  --panel-fg: #eceef2;
+  --panel-border: #161614;
+
+  --serif: "Newsreader", Georgia, serif;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+  --body-font: var(--serif);
+  --h1-font: var(--serif);
+  --h2-font: var(--display);
+  --ui-meta-font: var(--mono);
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 4px;
+  --r-xl: 4px;
+  --r-pill: 2px;
+  --wrap: 1080px;
+  --gutter: 32px;
+  color-scheme: light;
+}
+
+[data-dir="hybrid"][data-theme="dark"] {
+  --bg: #0f1115;
+  --s1: #161920;
+  --s2: #282d38;
+  --s3: #8891a2;
+  --s4: #c4cad6;
+  --fg: #eef0f4;
+  --on: #0f1115;
+  --acc: #f5d547;
+  --acc-ink: #0f1115;
+  --mark: rgb(245 213 71 / 0.24);
+  --card-bg: #13161c;
+  --panel-bg: #141820;
+  --panel-fg: #eef0f4;
+  --panel-border: #2e3442;
+
+  --serif: "Newsreader", Georgia, serif;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+  --body-font: var(--serif);
+  --h1-font: var(--serif);
+  --h2-font: var(--display);
+  --ui-meta-font: var(--mono);
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 4px;
+  --r-xl: 4px;
+  --r-pill: 2px;
+  --wrap: 1080px;
+  --gutter: 32px;
+  color-scheme: dark;
+}
+
+/* --- 3. FULL OMARCHY (Tokyo Night / Terminal OS aesthetic + Flexoki Light) --- */
+[data-dir="full"][data-theme="dark"] {
+  --bg: #0d1017;
+  --s1: #141925;
+  --s2: #242c3e;
+  --s3: #7f8ea8;
+  --s4: #b9c4d8;
+  --fg: #e6edf7;
+  --on: #0d1017;
+  --acc: #7aa2f7;
+  --acc-2: #9ece6a;
+  --acc-ink: #0d1017;
+  --mark: rgb(122 162 247 / 0.22);
+  --card-bg: #111622;
+  --panel-bg: #111622;
+  --panel-fg: #e6edf7;
+  --panel-border: #2e3952;
+
+  --serif: "IBM Plex Sans", system-ui, sans-serif;
+  --display: "JetBrains Mono", ui-monospace, monospace;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --body-font: var(--sans);
+  --h1-font: var(--mono);
+  --h2-font: var(--mono);
+  --ui-meta-font: var(--mono);
+  --r-sm: 0px;
+  --r-md: 0px;
+  --r-lg: 0px;
+  --r-xl: 0px;
+  --r-pill: 0px;
+  --wrap: 1080px;
+  --gutter: 32px;
+  color-scheme: dark;
+}
+
+[data-dir="full"][data-theme="light"] {
+  /* Flexoki Light inspired */
+  --bg: #fffcf0;
+  --s1: #f2f0e5;
+  --s2: #cecdc3;
+  --s3: #6f6e69;
+  --s4: #403e3c;
+  --fg: #100f0f;
+  --on: #fffcf0;
+  --acc: #205ea6;
+  --acc-2: #66800b;
+  --acc-ink: #fffcf0;
+  --mark: rgb(32 94 166 / 0.14);
+  --card-bg: #f8f6ec;
+  --panel-bg: #100f0f;
+  --panel-fg: #fffcf0;
+  --panel-border: #100f0f;
+
+  --serif: "IBM Plex Sans", system-ui, sans-serif;
+  --display: "JetBrains Mono", ui-monospace, monospace;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --body-font: var(--sans);
+  --h1-font: var(--mono);
+  --h2-font: var(--mono);
+  --ui-meta-font: var(--mono);
+  --r-sm: 0px;
+  --r-md: 0px;
+  --r-lg: 0px;
+  --r-xl: 0px;
+  --r-pill: 0px;
+  --wrap: 1080px;
+  --gutter: 32px;
+  color-scheme: light;
+}
+
+/* ============================================================================
+   BASE & COMPARISON CHROME
+   ============================================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+@media (max-width: 860px) { :root, [data-dir] { --gutter: 18px; } }
+
+/* Mockup control bar (intentionally neutral dark chrome so it stays stable) */
+.control-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #0c0d10;
+  color: #e6e8ec;
+  border-bottom: 1px solid #262932;
+  font: 500 12.5px "JetBrains Mono", ui-monospace, monospace;
+}
+.control-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+@media (max-width: 860px) { .control-inner { padding: 10px 18px; } }
+.control-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a92a2;
+  margin-right: 4px;
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid #2c303b;
+  background: #14161c;
+}
+.seg button {
+  background: transparent;
+  color: #a9b1c2;
+  border: 0;
+  border-right: 1px solid #2c303b;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.15s, color 0.15s;
+}
+.seg button:last-child { border-right: 0; }
+.seg button:hover { color: #ffffff; background: #1d2029; }
+.seg button[aria-pressed="true"] {
+  background: #ffe14d;
+  color: #111216;
+  font-weight: 600;
+}
+.control-spacer { flex: 1; }
+.control-hint { font-size: 11px; color: #798192; }
+@media (max-width: 720px) { .control-hint { display: none; } }
+
+.notes-strip {
+  background: #13151b;
+  border-top: 1px solid #20232c;
+  color: #c7cdd9;
+  font: 400 12.5px/1.45 "IBM Plex Sans", system-ui, sans-serif;
+}
+.notes-strip .control-inner { padding-top: 7px; padding-bottom: 7px; }
+.notes-strip strong { color: #ffe14d; font-weight: 600; margin-right: 6px; }
+.notes-strip code {
+  font: 500 11.5px "JetBrains Mono", monospace;
+  background: #1e222c;
+  padding: 1px 5px;
+  color: #e6e8ec;
+}
+
+/* ============================================================================
+   OMARCHY STATUS BAR (Full Omarchy only; subtle accent in Hybrid dark optional)
+   ============================================================================ */
+.os-bar { display: none; }
+[data-dir="full"] .os-bar {
+  display: block;
+  border-bottom: 1px solid var(--s2);
+  background: var(--s1);
+  font: 500 11px var(--mono);
+  color: var(--s3);
+}
+.os-bar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.os-bar .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--acc-2, var(--acc));
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.os-bar .rhs { display: flex; gap: 18px; }
+
+/* ============================================================================
+   SITE HEADER
+   ============================================================================ */
+header.site-head nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--s2);
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 16px var(--display);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+}
+.brand-bars { display: flex; gap: 3px; align-items: flex-end; height: 17px; }
+.brand-bars i { width: 3.5px; border-radius: var(--r-sm); background: var(--fg); display: block; }
+.brand-bars i:nth-child(1) { height: 5px; background: var(--s2); }
+.brand-bars i:nth-child(2) { height: 9px; background: var(--s3); }
+.brand-bars i:nth-child(3) { height: 13px; background: var(--s4); }
+.brand-bars i:nth-child(4) { height: 17px; background: var(--fg); }
+[data-dir="hybrid"] .brand-bars i:nth-child(4),
+[data-dir="full"] .brand-bars i:nth-child(4) { background: var(--acc); }
+
+header.site-head ul {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font: 500 14px var(--sans);
+}
+[data-dir="hybrid"] header.site-head ul {
+  font: 500 12.5px var(--mono);
+  letter-spacing: 0.02em;
+}
+[data-dir="full"] header.site-head ul {
+  font: 500 12.5px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+header.site-head ul a { color: var(--s4); text-decoration: none; }
+header.site-head ul a:hover,
+header.site-head ul a[aria-current="page"] { color: var(--fg); }
+header.site-head ul a[aria-current="page"] {
+  background: linear-gradient(transparent 62%, var(--mark) 62%);
+}
+[data-dir="full"] header.site-head ul a[aria-current="page"] {
+  background: none;
+  color: var(--acc);
+}
+.head-actions { display: flex; align-items: center; gap: 10px; }
+
+.theme-chip {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--s2);
+  border-radius: var(--r-md);
+  padding: 8px 10px;
+  font: 500 12px var(--mono);
+  color: var(--s4);
+  cursor: pointer;
+}
+.theme-chip:hover { border-color: var(--fg); color: var(--fg); }
+[data-dir="hybrid"] .theme-chip,
+[data-dir="full"] .theme-chip { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ============================================================================
+   SHARED ATOMS
+   ============================================================================ */
+.eyebrow {
+  font: 600 12px var(--ui-meta-font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--s3);
+}
+[data-dir="hybrid"] .eyebrow,
+[data-dir="full"] .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.11em;
+}
+.btn {
+  font: 600 14px var(--sans);
+  background: var(--fg);
+  color: var(--on);
+  border: 1px solid var(--fg);
+  border-radius: var(--r-md);
+  padding: 10px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn.acc {
+  background: var(--acc);
+  color: var(--acc-ink);
+  border-color: var(--acc);
+}
+[data-dir="hybrid"] .btn,
+[data-dir="full"] .btn {
+  font: 600 12.5px var(--mono);
+  letter-spacing: 0.02em;
+  padding: 9px 15px;
+}
+[data-dir="full"] .btn.acc {
+  background: transparent;
+  color: var(--acc);
+  border: 1px solid var(--acc);
+}
+[data-dir="full"] .btn.acc:hover {
+  background: var(--acc);
+  color: var(--acc-ink);
+}
+
+mark, .hl {
+  background: linear-gradient(transparent 56%, var(--mark) 56%, var(--mark) 94%, transparent 94%);
+  color: inherit;
+  padding: 0 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+[data-dir="full"] mark,
+[data-dir="full"] .hl {
+  background: var(--mark);
+  color: var(--acc);
+  padding: 0 0.2em;
+  font-style: normal !important;
+}
+
+.section { padding: 52px 0; border-bottom: 1px solid var(--s2); }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.section-head h2 {
+  font: 600 13px var(--ui-meta-font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-idx { display: none; color: var(--s3); font-weight: 500; }
+[data-dir="hybrid"] .sec-idx,
+[data-dir="full"] .sec-idx { display: inline; }
+[data-dir="full"] .sec-idx { color: var(--acc); }
+.section-head a, .section-head span {
+  font: 500 13.5px var(--sans);
+  color: var(--s3);
+  text-decoration: none;
+}
+[data-dir="hybrid"] .section-head a,
+[data-dir="hybrid"] .section-head span,
+[data-dir="full"] .section-head a,
+[data-dir="full"] .section-head span {
+  font: 500 12px var(--mono);
+}
+.section-head a:hover { color: var(--fg); text-decoration: underline; }
+
+/* ============================================================================
+   HERO & SUBSCRIBE
+   ============================================================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 52px;
+  padding: 72px 0 56px;
+  align-items: end;
+  border-bottom: 1px solid var(--s2);
+}
+.hero h1 {
+  font: 500 clamp(40px, 5.4vw, 68px)/1.02 var(--h1-font);
+  letter-spacing: -0.025em;
+  margin: 16px 0 22px;
+}
+.hero h1 .hl { font-style: italic; white-space: nowrap; }
+[data-dir="full"] .hero h1 {
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.hero .dek {
+  font: 400 20px/1.5 var(--body-font);
+  color: var(--s4);
+  margin: 0;
+  max-width: 560px;
+}
+[data-dir="full"] .hero .dek { font-size: 17px; line-height: 1.6; }
+
+.sub {
+  border: 1px solid var(--s2);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  background: var(--card-bg);
+}
+[data-dir="hybrid"] .sub {
+  border-color: var(--s2);
+  box-shadow: inset 3px 0 0 var(--acc);
+}
+[data-dir="full"] .sub {
+  border: 1px solid var(--panel-border);
+  position: relative;
+}
+.sub-tag {
+  display: none;
+  font: 500 11px var(--mono);
+  color: var(--s3);
+  margin-bottom: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-dir="hybrid"] .sub-tag,
+[data-dir="full"] .sub-tag { display: block; }
+[data-dir="full"] .sub-tag { color: var(--acc); }
+.sub h3 { font: 600 17px var(--display); margin: 0 0 6px; }
+[data-dir="full"] .sub h3 { font-size: 15px; }
+.sub p { font: 14.5px/1.5 var(--sans); color: var(--s4); margin: 0 0 14px; }
+.sub form { display: flex; gap: 8px; }
+.sub input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--s2);
+  border-radius: var(--r-md);
+  padding: 9px 12px;
+  background: var(--bg);
+  font: 14px var(--sans);
+}
+[data-dir="hybrid"] .sub input,
+[data-dir="full"] .sub input { font: 13px var(--mono); }
+.sub small { display: block; margin-top: 10px; font: 12px var(--sans); color: var(--s3); }
+[data-dir="hybrid"] .sub small,
+[data-dir="full"] .sub small { font: 11px var(--mono); }
+
+/* ============================================================================
+   FEATURED INTERACTIVE EXPLAINER
+   ============================================================================ */
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
+  align-items: center;
+  background: var(--panel-bg);
+  color: var(--panel-fg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--r-xl);
+  padding: 40px;
+  text-decoration: none;
+  position: relative;
+}
+[data-dir="hybrid"] .feature,
+[data-dir="full"] .feature {
+  padding: 0;
+  display: block;
+}
+.panel-chrome {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--panel-fg) 14%, transparent);
+  font: 500 11px var(--mono);
+  color: color-mix(in srgb, var(--panel-fg) 62%, transparent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-dir="hybrid"] .panel-chrome,
+[data-dir="full"] .panel-chrome { display: flex; }
+.panel-chrome .badge {
+  color: var(--acc);
+}
+.feature-body {
+  display: contents;
+}
+[data-dir="hybrid"] .feature-body,
+[data-dir="full"] .feature-body {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 34px 36px;
+}
+.feature .eyebrow { color: color-mix(in srgb, var(--panel-fg) 62%, transparent); }
+.feature h3 { font: 500 34px/1.08 var(--h1-font); margin: 12px 0; }
+[data-dir="full"] .feature h3 { font-size: 24px; line-height: 1.2; font-weight: 600; }
+.feature p { font: 15.5px/1.55 var(--sans); opacity: 0.78; margin: 0 0 20px; }
+
+.bars { display: flex; flex-direction: column; gap: 10px; font: 13px var(--sans); }
+[data-dir="hybrid"] .bars,
+[data-dir="full"] .bars { font-family: var(--mono); font-size: 12.5px; }
+.bars div { display: grid; grid-template-columns: 150px 1fr 38px; gap: 12px; align-items: center; }
+.bars .k { font: 700 17px var(--display); margin-right: 6px; }
+.bars .t {
+  height: 22px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--panel-fg) 12%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+.bars .t i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--panel-fg) 42%, transparent);
+}
+.bars .t i.top { background: var(--acc); }
+.bars b { font: 600 12.5px var(--mono); text-align: right; }
+
+/* ============================================================================
+   TRACK GRID (8-problem matrix)
+   ============================================================================ */
+.tracks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--s2);
+  border-left: 1px solid var(--s2);
+}
+.track {
+  border: 0;
+  border-right: 1px solid var(--s2);
+  border-bottom: 1px solid var(--s2);
+  background: transparent;
+  padding: 18px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.track:hover { background: var(--s1); }
+.track[aria-pressed="true"] { background: var(--fg); color: var(--on); }
+[data-dir="hybrid"] .track[aria-pressed="true"] {
+  box-shadow: inset 0 -3px 0 var(--acc);
+}
+[data-dir="full"] .track[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--acc) 14%, var(--bg));
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--acc);
+}
+.track small { font: 500 11px var(--mono); opacity: 0.65; }
+[data-dir="full"] .track[aria-pressed="true"] small { color: var(--acc); opacity: 1; }
+.track b {
+  display: block;
+  font: 500 18.5px/1.25 var(--body-font);
+  margin: 7px 0 6px;
+}
+[data-dir="full"] .track b { font: 500 15px/1.35 var(--sans); }
+.track span { font: 12px var(--sans); opacity: 0.6; }
+[data-dir="hybrid"] .track span,
+[data-dir="full"] .track span { font: 11px var(--mono); }
+
+/* ============================================================================
+   ESSAY LIST
+   ============================================================================ */
+.essay-list { list-style: none; margin: 0; padding: 0; }
+.essay-list li {
+  display: grid;
+  grid-template-columns: 108px 1fr auto;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--s2);
+  align-items: baseline;
+  transition: opacity 0.2s;
+}
+.essay-list li:first-child { border-top: 0; }
+.essay-list li.dim { opacity: 0.2; }
+.essay-list time { font: 12.5px var(--mono); color: var(--s3); }
+.essay-list a {
+  font: 500 21px/1.3 var(--body-font);
+  text-decoration: none;
+}
+[data-dir="full"] .essay-list a { font: 500 17px/1.4 var(--sans); }
+.essay-list a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.fmt {
+  font: 500 12px var(--sans);
+  color: var(--s4);
+  border: 1px solid var(--s2);
+  border-radius: var(--r-pill);
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+[data-dir="hybrid"] .fmt,
+[data-dir="full"] .fmt {
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+}
+.fmt.interactive {
+  background: var(--acc);
+  color: var(--acc-ink);
+  border-color: var(--acc);
+}
+[data-dir="full"] .fmt.interactive {
+  background: transparent;
+  color: var(--acc);
+  border-color: var(--acc);
+}
+
+/* ============================================================================
+   OFFERS (GO DEEPER)
+   ============================================================================ */
+.offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+[data-dir="hybrid"] .offers,
+[data-dir="full"] .offers {
+  gap: 0;
+  border-top: 1px solid var(--s2);
+  border-left: 1px solid var(--s2);
+}
+.offer {
+  border: 1px solid var(--s2);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  transition: transform 0.18s, border-color 0.18s, background 0.18s;
+}
+[data-dir="current"] .offer:hover { transform: translateY(-3px); }
+[data-dir="hybrid"] .offer,
+[data-dir="full"] .offer {
+  border: 0;
+  border-right: 1px solid var(--s2);
+  border-bottom: 1px solid var(--s2);
+  border-radius: 0;
+  background: var(--card-bg);
+}
+[data-dir="hybrid"] .offer:hover,
+[data-dir="full"] .offer:hover { background: var(--s1); }
+.offer.main {
+  background: var(--panel-bg);
+  color: var(--panel-fg);
+  border-color: var(--panel-border);
+}
+[data-dir="hybrid"] .offer.main {
+  box-shadow: inset 0 3px 0 var(--acc);
+}
+[data-dir="full"] .offer.main {
+  background: color-mix(in srgb, var(--acc) 9%, var(--bg));
+  color: var(--fg);
+  box-shadow: inset 0 2px 0 var(--acc);
+}
+.offer small { font: 500 11px var(--mono); opacity: 0.65; text-transform: uppercase; letter-spacing: 0.06em; }
+.offer h3 { font: 500 23px/1.2 var(--h1-font); margin: 4px 0; }
+[data-dir="full"] .offer h3 { font-size: 18px; font-weight: 600; }
+.offer p { font: 14.5px/1.55 var(--sans); opacity: 0.78; margin: 0 0 10px; }
+.offer span { margin-top: auto; font: 600 13.5px var(--sans); }
+[data-dir="hybrid"] .offer span,
+[data-dir="full"] .offer span { font: 600 12px var(--mono); }
+.offer.main span {
+  background: linear-gradient(transparent 60%, var(--acc) 60%);
+  color: var(--panel-fg);
+  align-self: flex-start;
+}
+[data-dir="full"] .offer.main span {
+  background: none;
+  color: var(--acc);
+}
+
+/* ============================================================================
+   PAGE DIVIDER BETWEEN HOMEPAGE AND ESSAY VIEW
+   ============================================================================ */
+.view-divider {
+  margin: 56px 0 0;
+  padding: 20px 0;
+  border-top: 1px dashed var(--s2);
+  border-bottom: 1px dashed var(--s2);
+  text-align: center;
+  font: 600 11px var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--s3);
+}
+
+/* ============================================================================
+   ESSAY VIEW & INTERACTIVE EXPLAINER
+   ============================================================================ */
+.essay-shell { padding: 52px 0 88px; }
+.post-header { max-width: 820px; margin: 0 auto; }
+.post-header h1 {
+  font: 500 clamp(34px, 4.8vw, 52px)/1.06 var(--h1-font);
+  letter-spacing: -0.02em;
+  margin: 14px 0 16px;
+}
+[data-dir="full"] .post-header h1 {
+  font-size: clamp(28px, 3.8vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.post-header .dek { font: 400 20px/1.5 var(--body-font); color: var(--s4); margin: 0; }
+[data-dir="full"] .post-header .dek { font-size: 17px; }
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 13.5px var(--sans);
+  color: var(--s3);
+  margin: 24px 0 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--s2);
+}
+[data-dir="hybrid"] .byline,
+[data-dir="full"] .byline { font: 12.5px var(--mono); }
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-pill);
+  background: var(--s2);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  font: 600 13px var(--mono);
+  flex: none;
+  border: 1px solid var(--s2);
+}
+
+.prose { max-width: 720px; margin: 0 auto; }
+.prose p { font: 400 20px/1.68 var(--body-font); margin: 0 0 22px; }
+[data-dir="full"] .prose p { font-size: 16.5px; line-height: 1.72; color: var(--s4); }
+/* Drop cap ONLY in Current baseline */
+[data-dir="current"] .prose > p:first-child::first-letter {
+  float: left;
+  font: 500 68px/0.82 var(--serif);
+  margin: 6px 10px 0 0;
+}
+.prose h2 {
+  font: 600 25px/1.22 var(--h2-font);
+  letter-spacing: -0.01em;
+  margin: 44px 0 14px;
+}
+[data-dir="full"] .prose h2 { font-size: 20px; }
+.prose blockquote {
+  margin: 36px 0;
+  padding: 0 0 0 24px;
+  border-left: 3px solid var(--acc);
+}
+.prose blockquote p {
+  font: italic 400 26px/1.38 var(--body-font);
+  color: var(--fg);
+  margin: 0;
+}
+[data-dir="full"] .prose blockquote p {
+  font: 500 18px/1.5 var(--mono);
+  font-style: normal;
+}
+
+/* Interactive explainer (.lab) inside essay */
+.lab {
+  border: 1.5px solid var(--fg);
+  border-radius: var(--r-xl);
+  padding: 26px;
+  margin: 40px -48px;
+  font-family: var(--sans);
+  background: var(--bg);
+}
+[data-dir="hybrid"] .lab,
+[data-dir="full"] .lab {
+  padding: 0;
+  border: 1px solid var(--s2);
+  background: var(--card-bg);
+}
+[data-dir="hybrid"][data-theme="dark"] .lab { border-color: var(--panel-border); }
+[data-dir="full"] .lab { border-color: var(--panel-border); }
+.lab-bar {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--s2);
+  background: var(--s1);
+  font: 500 11px var(--mono);
+  color: var(--s3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-dir="hybrid"] .lab-bar,
+[data-dir="full"] .lab-bar { display: flex; }
+.lab-bar strong { color: var(--fg); }
+[data-dir="full"] .lab-bar strong { color: var(--acc); }
+.lab-inner { display: contents; }
+[data-dir="hybrid"] .lab-inner,
+[data-dir="full"] .lab-inner { display: block; padding: 24px 24px 22px; }
+
+.lab-h { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+[data-dir="hybrid"] .lab-h,
+[data-dir="full"] .lab-h { display: none; }
+.lab-h b { font: 700 12px var(--display); letter-spacing: 0.14em; text-transform: uppercase; }
+.lab-h span { font: 12px var(--mono); color: var(--s3); }
+.lab h4 { font: 600 21px/1.25 var(--display); margin: 6px 0 18px; }
+[data-dir="hybrid"] .lab h4 { margin-top: 0; }
+[data-dir="full"] .lab h4 { margin-top: 0; font-size: 17px; }
+
+.lab .row {
+  display: grid;
+  grid-template-columns: 112px 1fr 68px;
+  gap: 12px;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 14px;
+}
+[data-dir="hybrid"] .lab .row,
+[data-dir="full"] .lab .row { font-family: var(--mono); font-size: 12.5px; }
+.lab .t {
+  height: 24px;
+  background: var(--s1);
+  border-radius: var(--r-sm);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+}
+[data-dir="hybrid"] .lab .t,
+[data-dir="full"] .lab .t { border-color: var(--s2); }
+.lab .t i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--s3);
+  border-radius: var(--r-sm);
+  transition: width 0.2s ease;
+}
+.lab .row.sum { font-weight: 600; }
+.lab .row.sum .t i { background: var(--acc); }
+.lab .row.real { font-weight: 600; }
+.lab .row.real .t i {
+  background: repeating-linear-gradient(135deg, var(--fg) 0 2px, transparent 2px 7px);
+  box-shadow: inset 0 0 0 1.5px var(--fg);
+}
+.lab output { font: 600 13.5px var(--mono); text-align: right; }
+.lab input[type="range"] {
+  grid-column: 2 / 3;
+  width: 100%;
+  margin: -6px 0 4px;
+  accent-color: var(--fg);
+}
+[data-dir="full"] .lab input[type="range"] { accent-color: var(--acc); }
+
+.lab .verdict {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--acc) 32%, var(--bg));
+  border-left: 3px solid var(--acc);
+  color: var(--fg);
+  font: 400 14.5px/1.5 var(--sans);
+}
+[data-dir="full"] .lab .verdict {
+  background: color-mix(in srgb, var(--acc) 10%, var(--bg));
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+/* Monday callout */
+.monday {
+  background: var(--s1);
+  border-radius: var(--r-lg);
+  padding: 24px 26px;
+  margin: 38px 0 0;
+  border: 1px solid transparent;
+}
+[data-dir="hybrid"] .monday,
+[data-dir="full"] .monday {
+  background: var(--card-bg);
+  border-color: var(--s2);
+  box-shadow: inset 3px 0 0 var(--fg);
+}
+[data-dir="full"] .monday { box-shadow: inset 3px 0 0 var(--acc); }
+.monday h4 {
+  font: 600 12px var(--ui-meta-font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  color: var(--s3);
+}
+[data-dir="full"] .monday h4 { color: var(--acc); }
+.monday ol { margin: 0; padding-left: 20px; font: 400 16px/1.6 var(--sans); }
+.monday li { margin: 6px 0; }
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 860px) {
+  header.site-head nav { flex-wrap: wrap; }
+  header.site-head ul { order: 3; width: 100%; gap: 16px; overflow-x: auto; }
+  .hero { grid-template-columns: 1fr; gap: 28px; padding: 40px 0; }
+  .feature, [data-dir="hybrid"] .feature-body, [data-dir="full"] .feature-body {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 24px;
+  }
+  .tracks { grid-template-columns: 1fr 1fr; }
+  .offers { grid-template-columns: 1fr; }
+  .essay-list li { grid-template-columns: 1fr; gap: 4px; }
+  .lab { margin: 32px 0; }
+  .lab .row { grid-template-columns: 1fr 60px; }
+  .lab .row .t, .lab .row input[type="range"] { grid-column: 1 / 3; }
+}
+@media (max-width: 520px) {
+  .tracks { grid-template-columns: 1fr; }
+  .sub form { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== MOCKUP COMPARISON BAR ==================== -->
+<div class="control-bar" role="region" aria-label="Design direction switcher">
+  <div class="control-inner">
+    <span class="control-label">Direction</span>
+    <div class="seg" role="group" aria-label="Choose design direction">
+      <button type="button" data-set-dir="current" aria-pressed="false">1 · Current</button>
+      <button type="button" data-set-dir="hybrid" aria-pressed="true">2 · Omarchy Hybrid</button>
+      <button type="button" data-set-dir="full" aria-pressed="false">3 · Full Omarchy</button>
+    </div>
+
+    <span class="control-label" style="margin-left:8px">Theme</span>
+    <div class="seg" role="group" aria-label="Choose color mode">
+      <button type="button" data-set-theme="light" aria-pressed="true">Light</button>
+      <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+
+    <div class="control-spacer"></div>
+    <span class="control-hint">Keys: 1 / 2 / 3 · T to toggle light/dark</span>
+  </div>
+  <div class="notes-strip">
+    <div class="control-inner" id="dir-note">
+      <strong>Omarchy Hybrid (Recommended):</strong> Keeps <code>Newsreader</code> serif &amp; marker yellow for executive long-form reading, while borrowing Omarchy's sharp <code>2-4px</code> geometry, edges-over-fills grids, <code>JetBrains Mono</code> system chrome, panel headers for explainers, and first-class dark mode.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== OPTIONAL OS STATUS BAR (FULL OMARCHY) ==================== -->
+<div class="os-bar">
+  <div class="wrap os-bar-inner">
+    <div><span class="dot"></span>DAMONHENRY.COM // ENGINEERING THE MODERN AGENCY</div>
+    <div class="rhs">
+      <span>BUILD: 2026.12</span>
+      <span>10 ESSAYS</span>
+      <span>KORTX OS</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SITE HEADER ==================== -->
+<header class="wrap site-head">
+  <nav aria-label="Main">
+    <a class="brand" href="#top" onclick="return false">
+      <span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      Engineering the Modern Agency
+    </a>
+    <ul>
+      <li><a href="#essays" aria-current="page" onclick="return false">Essays</a></li>
+      <li><a href="#book" onclick="return false">The Book</a></li>
+      <li><a href="#work" onclick="return false">Work with me</a></li>
+      <li><a href="#about" onclick="return false">About</a></li>
+    </ul>
+    <div class="head-actions">
+      <button type="button" class="theme-chip" id="header-theme-btn" aria-label="Toggle light or dark theme">◐ Light</button>
+      <a class="btn acc" href="#subscribe" onclick="return false">Subscribe</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">A working notebook by Damon Henry · CEO &amp; Chief Architect, KORTX</div>
+      <h1>Agencies aren’t dying. They’re being <span class="hl">re-engineered.</span></h1>
+      <p class="dek">Practical notes on building a tech-enabled operating company—AI, automation, measurement and unit economics—from a CEO who still builds the systems.</p>
+    </div>
+
+    <div class="sub" id="subscribe">
+      <div class="sub-tag">// Monthly dispatch</div>
+      <h3>Read the book as it’s written</h3>
+      <p>One essay every two weeks on AI workflows, causal measurement, and agency unit economics. No spam.</p>
+      <form onsubmit="return false">
+        <input type="email" placeholder="you@agency.com" aria-label="Email address">
+        <button class="btn" type="submit">Join</button>
+      </form>
+      <small>No pitch decks. Unsubscribe in one click.</small>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED INTERACTIVE ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <h2><span class="sec-idx">[01]</span> Featured explainer</h2>
+      <span>Interactive</span>
+    </div>
+
+    <a class="feature" href="#essay-preview">
+      <div class="panel-chrome">
+        <span>LAB // MAGIC-FRAMEWORK</span>
+        <span class="badge">● INTERACTIVE MODEL</span>
+      </div>
+      <div class="feature-body">
+        <div>
+          <div class="eyebrow">Did the media cause the sale?</div>
+          <h3>The MAGIC Framework for Proving Media Impact</h3>
+          <p>Why every ad platform grades its own homework—and the five-tier ladder from vanity metrics to calibrated marketing mix modeling.</p>
+          <span class="btn acc">Try it →</span>
+        </div>
+        <div class="bars" aria-hidden="true">
+          <div><span><b class="k">M</b>Metrics</span><span class="t"><i class="top" style="width:100%"></i></span><b>P1</b></div>
+          <div><span><b class="k">A</b>Analysis</span><span class="t"><i style="width:82%"></i></span><b>P2</b></div>
+          <div><span><b class="k">G</b>Gains</span><span class="t"><i style="width:64%"></i></span><b>P3</b></div>
+          <div><span><b class="k">I</b>Implementation</span><span class="t"><i style="width:46%"></i></span><b>P4</b></div>
+          <div><span><b class="k">C</b>Consumer</span><span class="t"><i style="width:30%"></i></span><b>P5</b></div>
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ==================== TRACKS ==================== -->
+  <section class="section">
+    <div class="section-head">
+      <h2><span class="sec-idx">[02]</span> Where are you stuck?</h2>
+      <span>Pick one to filter ↓</span>
+    </div>
+
+    <div class="tracks" id="track-grid">
+      <button type="button" class="track" data-track="ai" aria-pressed="false"><small>01 · AI</small><b>Where does AI actually help us?</b><span>2 essays</span></button>
+      <button type="button" class="track" data-track="evals" aria-pressed="false"><small>02 · Evals</small><b>Is our AI getting it right?</b><span>2 essays</span></button>
+      <button type="button" class="track" data-track="automation" aria-pressed="false"><small>03 · Automation</small><b>What should no human do anymore?</b><span>2 essays</span></button>
+      <button type="button" class="track" data-track="analytics" aria-pressed="false"><small>04 · Analytics</small><b>Which numbers can we trust?</b><span>1 essay</span></button>
+      <button type="button" class="track" data-track="mmm" aria-pressed="false"><small>05 · MMM</small><b>Where should the budget go?</b><span>1 essay</span></button>
+      <button type="button" class="track" data-track="incrementality" aria-pressed="false"><small>06 · Incrementality</small><b>Did the media cause the sale?</b><span>1 essay</span></button>
+      <button type="button" class="track" data-track="process" aria-pressed="false"><small>07 · Process</small><b>How do we build the agency around it?</b><span>2 essays</span></button>
+      <button type="button" class="track" data-track="leadership" aria-pressed="false"><small>08 · Leadership</small><b>How do I lead a team through this?</b><span>2 essays</span></button>
+    </div>
+  </section>
+
+  <!-- ==================== RECENT ESSAYS ==================== -->
+  <section class="section" id="essays">
+    <div class="section-head">
+      <h2><span class="sec-idx">[03]</span> Recent</h2>
+      <a href="#essay-preview">All essays →</a>
+    </div>
+
+    <ul class="essay-list" id="essay-list">
+      <li data-track="evals">
+        <time>2026-12-01</time>
+        <a href="#essay-preview">Vibes Are Not a Test Suite</a>
+        <span class="fmt">Essay</span>
+      </li>
+      <li data-track="process">
+        <time>2026-11-11</time>
+        <a href="#essay-preview">Twelve Questions to Ask Before You Hire a Media Partner</a>
+        <span class="fmt">Playbook</span>
+      </li>
+      <li data-track="leadership">
+        <time>2026-10-24</time>
+        <a href="#essay-preview">Nobody Has Ever Thanked Us for a Dashboard</a>
+        <span class="fmt">Essay</span>
+      </li>
+      <li data-track="ai">
+        <time>2026-10-15</time>
+        <a href="#essay-preview">Easy to Build, Hard to Run: What We’re Learning from AI Skills</a>
+        <span class="fmt">Essay</span>
+      </li>
+      <li data-track="leadership">
+        <time>2026-10-08</time>
+        <a href="#essay-preview">Technology Is the Easy Part</a>
+        <span class="fmt">Essay</span>
+      </li>
+      <li data-track="automation">
+        <time>2026-10-01</time>
+        <a href="#essay-preview">Which Agency Workflow Should You Automate First?</a>
+        <span class="fmt interactive">Interactive</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ==================== GO DEEPER / KORTX ==================== -->
+  <section class="section" style="border-bottom:0" id="work">
+    <div class="section-head">
+      <h2><span class="sec-idx">[04]</span> Go deeper</h2>
+      <a href="#work" onclick="return false">Everything →</a>
+    </div>
+
+    <div class="offers">
+      <a class="offer main" href="#work" onclick="return false">
+        <small>For agencies &amp; brands</small>
+        <h3>Partner with KORTX</h3>
+        <p>Plug into our operating system for media execution, causal measurement and AI-enabled campaign operations.</p>
+        <span>See how KORTX works →</span>
+      </a>
+      <a class="offer" href="#work" onclick="return false">
+        <small>For leadership teams &amp; events</small>
+        <h3>Keynotes &amp; workshops</h3>
+        <p>Working sessions for agency executives, associations and conferences on AI, measurement and operating leverage.</p>
+        <span>Ask about dates →</span>
+      </a>
+      <a class="offer" href="#work" onclick="return false">
+        <small>For CEOs &amp; investors</small>
+        <h3>Executive advisory</h3>
+        <p>A small number of advisory engagements with agency owners and operating partners re-engineering their business.</p>
+        <span>Start a conversation →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== ESSAY + INTERACTIVE EXPLAINER PREVIEW ==================== -->
+  <div class="view-divider" id="essay-preview">Essay Reading &amp; Interactive Explainer Preview</div>
+
+  <article class="essay-shell">
+    <header class="post-header">
+      <div class="eyebrow">Essay · Evals · Part II: Engineering the System</div>
+      <h1>Vibes Are Not a Test Suite</h1>
+      <p class="dek">Off-the-shelf models are dumb about your business, lazy agent builds fail quietly, and shipping AI without evals is just pushing untested code to production.</p>
+      <div class="byline">
+        <span class="avatar" aria-hidden="true">DH</span>
+        <div>Damon Henry · December 1, 2026 · 6 min read</div>
+      </div>
+    </header>
+
+    <div class="prose">
+      <p>Imagine a senior engineer walking into a sprint review and announcing they rewrote the billing system, deleted the unit tests, tried three invoices by hand, and decided it “felt pretty solid.” You’d revoke their deploy access before they finished the sentence.</p>
+
+      <p>Now look at how almost every company ships AI agents. Someone writes a prompt on Tuesday, wires up a few tools on Wednesday, tests it on three clean examples on Thursday, and drops it into production on Friday. <mark>Zero regression tests. No baseline score. No way to tell if next week’s prompt edit quietly breaks a workflow nobody is watching.</mark></p>
+
+      <blockquote>
+        <p>An off-the-shelf model is a hyper-articulate intern who read the entire public internet and zero pages of your SOPs—with the unshakable confidence of someone who has never paid for a make-good.</p>
+      </blockquote>
+
+      <h2>Why interactive proof beats claims</h2>
+
+      <p>The same discipline applies to measurement. Below is how your interactive explainers feel inside the reading column across each direction—drag the sliders to test the UI response.</p>
+
+      <!-- LIVE INTERACTIVE EXPLAINER -->
+      <div class="lab" role="region" aria-label="Interactive platform claims model">
+        <div class="lab-bar">
+          <span><strong>LAB 01</strong> // PLATFORM-CLAIMS.TSX</span>
+          <span>ACTUAL ORDERS: 1,000</span>
+        </div>
+        <div class="lab-inner">
+          <div class="lab-h">
+            <b>Interactive model · Attribution overlap</b>
+            <span>Drag sliders to adjust platform claims</span>
+          </div>
+          <h4>Every platform grades its own homework</h4>
+
+          <div class="row">
+            <label for="s-meta">Meta</label>
+            <div class="t"><i id="b-meta" style="width:46%"></i></div>
+            <output id="o-meta">620</output>
+            <input id="s-meta" type="range" min="100" max="900" value="620">
+          </div>
+
+          <div class="row">
+            <label for="s-google">Google</label>
+            <div class="t"><i id="b-google" style="width:40%"></i></div>
+            <output id="o-google">540</output>
+            <input id="s-google" type="range" min="100" max="900" value="540">
+          </div>
+
+          <div class="row">
+            <label for="s-tiktok">TikTok</label>
+            <div class="t"><i id="b-tiktok" style="width:14%"></i></div>
+            <output id="o-tiktok">180</output>
+            <input id="s-tiktok" type="range" min="0" max="600" value="180">
+          </div>
+
+          <div class="row sum">
+            <span>Claimed total</span>
+            <div class="t"><i id="b-sum" style="width:100%"></i></div>
+            <output id="o-sum">1,340</output>
+          </div>
+
+          <div class="row real">
+            <span>Actual orders</span>
+            <div class="t"><i id="b-real" style="width:74.6%"></i></div>
+            <output>1,000</output>
+          </div>
+
+          <div class="verdict" id="verdict">
+            Platforms are claiming <strong>1,340 conversions</strong> for <strong>1,000 real orders</strong>—a <strong>+34% overclaim</strong> before you even ask which sales would have happened anyway.
+          </div>
+        </div>
+      </div>
+
+      <aside class="monday">
+        <h4>What to do Monday</h4>
+        <ol>
+          <li>Pick one AI workflow already touching live client work and collect 25 real historical inputs.</li>
+          <li>Score the current prompt against your actual SOPs—not whether the output sounds smart.</li>
+          <li>Block any prompt or model change that drops below your baseline score.</li>
+        </ol>
+      </aside>
+    </div>
+  </article>
+</main>
+
+<script>
+const NOTES = {
+  current: '<strong>Current baseline:</strong> Warm paper <code>#f3f1ed</code>, <code>Newsreader</code> serif with drop-cap, soft <code>14–20px</code> radii, and marker yellow <code>#ffe14d</code>. Very book-like; dark mode is secondary.',
+  hybrid: '<strong>Omarchy Hybrid (Recommended):</strong> Keeps <code>Newsreader</code> serif &amp; marker yellow for executive long-form reading, while borrowing Omarchy’s sharp <code>2–4px</code> geometry, edges-over-fills grids, <code>JetBrains Mono</code> system chrome, panel headers for explainers, and first-class dark mode.',
+  full: '<strong>Full Omarchy:</strong> Dark-first Tokyo Night palette (with Flexoki Light mode), <code>0px</code> tiling-WM corners, top OS status bar, <code>JetBrains Mono</code> headings, sans-serif body copy, and cyan/blue accents. High hacker craft, less executive/book feel.'
+};
+
+const root = document.documentElement;
+const dirBtns = [...document.querySelectorAll('[data-set-dir]')];
+const themeBtns = [...document.querySelectorAll('[data-set-theme]')];
+const noteEl = document.getElementById('dir-note');
+const headerThemeBtn = document.getElementById('header-theme-btn');
+let userPickedTheme = false;
+
+function syncUI() {
+  const dir = root.dataset.dir;
+  const theme = root.dataset.theme;
+  dirBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setDir === dir)));
+  themeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setTheme === theme)));
+  noteEl.innerHTML = NOTES[dir];
+  headerThemeBtn.textContent = theme === 'dark' ? '☀ Dark' : '◐ Light';
+}
+
+function setDir(dir) {
+  root.dataset.dir = dir;
+  if (!userPickedTheme) {
+    root.dataset.theme = dir === 'full' ? 'dark' : 'light';
+  }
+  syncUI();
+}
+
+function setTheme(theme) {
+  userPickedTheme = true;
+  root.dataset.theme = theme;
+  syncUI();
+}
+
+dirBtns.forEach((b) => b.addEventListener('click', () => setDir(b.dataset.setDir)));
+themeBtns.forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.setTheme)));
+headerThemeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+// Keyboard shortcuts (1/2/3 for direction, T for light/dark)
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea, select')) return;
+  if (e.key === '1') setDir('current');
+  else if (e.key === '2') setDir('hybrid');
+  else if (e.key === '3') setDir('full');
+  else if (e.key.toLowerCase() === 't') setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+
+// Track grid filter
+const tracks = [...document.querySelectorAll('#track-grid .track')];
+const essays = [...document.querySelectorAll('#essay-list li')];
+tracks.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const active = btn.getAttribute('aria-pressed') !== 'true';
+    tracks.forEach((t) => t.setAttribute('aria-pressed', 'false'));
+    if (active) btn.setAttribute('aria-pressed', 'true');
+    essays.forEach((li) => li.classList.toggle('dim', active && li.dataset.track !== btn.dataset.track));
+  });
+});
+
+// Interactive explainer sliders
+const sMeta = document.getElementById('s-meta');
+const sGoogle = document.getElementById('s-google');
+const sTiktok = document.getElementById('s-tiktok');
+const bMeta = document.getElementById('b-meta');
+const bGoogle = document.getElementById('b-google');
+const bTiktok = document.getElementById('b-tiktok');
+const bSum = document.getElementById('b-sum');
+const bReal = document.getElementById('b-real');
+const oMeta = document.getElementById('o-meta');
+const oGoogle = document.getElementById('o-google');
+const oTiktok = document.getElementById('o-tiktok');
+const oSum = document.getElementById('o-sum');
+const verdict = document.getElementById('verdict');
+
+function updateExplainer() {
+  const m = Number(sMeta.value);
+  const g = Number(sGoogle.value);
+  const t = Number(sTiktok.value);
+  const sum = m + g + t;
+  const real = 1000;
+  const max = Math.max(sum, real);
+  bMeta.style.width = `${(m / max) * 100}%`;
+  bGoogle.style.width = `${(g / max) * 100}%`;
+  bTiktok.style.width = `${(t / max) * 100}%`;
+  bSum.style.width = `${(sum / max) * 100}%`;
+  bReal.style.width = `${(real / max) * 100}%`;
+  oMeta.textContent = m.toLocaleString();
+  oGoogle.textContent = g.toLocaleString();
+  oTiktok.textContent = t.toLocaleString();
+  oSum.textContent = sum.toLocaleString();
+  const diff = Math.round(((sum - real) / real) * 100);
+  if (diff > 0) {
+    verdict.innerHTML = `Platforms are claiming <strong>${sum.toLocaleString()} conversions</strong> for <strong>1,000 real orders</strong>—a <strong>+${diff}% overclaim</strong> before you even ask which sales would have happened anyway.`;
+  } else if (diff < 0) {
+    verdict.innerHTML = `Platforms are claiming <strong>${sum.toLocaleString()} conversions</strong> for <strong>1,000 real orders</strong> (${diff}% under-reported)—still disconnected from causal lift.`;
+  } else {
+    verdict.innerHTML = `Claimed conversions match <strong>1,000 real orders</strong>—yet overlap still hides which channel actually caused the sale.`;
+  }
+}
+
+[sMeta, sGoogle, sTiktok].forEach((el) => el.addEventListener('input', updateExplainer));
+updateExplainer();
+syncUI();
+</script>
+</body>
+</html>

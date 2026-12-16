@@ -21,11 +21,21 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <link rel="alternate" type="application/rss+xml" title={SITE.title} href={new URL('rss.xml', Astro.site)} />
 <link rel="canonical" href={canonicalURL} />
 <meta name="generator" content={Astro.generator} />
+<script is:inline>
+	(() => {
+		try {
+			const saved = localStorage.getItem('theme');
+			if (saved === 'light' || saved === 'dark') {
+				document.documentElement.dataset.theme = saved;
+			}
+		} catch {}
+	})();
+</script>
 
 <Font cssVariable="--font-serif" preload />
 <Font cssVariable="--font-display" preload />
 <Font cssVariable="--font-sans" />
-<Font cssVariable="--font-mono" />
+<Font cssVariable="--font-mono" preload />
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />

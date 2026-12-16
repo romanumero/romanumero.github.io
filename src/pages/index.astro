@@ -27,19 +27,19 @@ const recent = essays.slice(0, 6);
 		{
 			featured && (
 				<section class="section">
-					<div class="section-head"><h2>Featured explainer</h2><span>Interactive</span></div>
+					<div class="section-head"><h2><span class="sec-idx">[01]</span> Featured explainer</h2><span>Interactive</span></div>
 					<FeaturedExplainer essay={featured} />
 				</section>
 			)
 		}
 
 		<section class="section">
-			<div class="section-head"><h2>Where are you stuck?</h2><span>Pick one to filter ↓</span></div>
+			<div class="section-head"><h2><span class="sec-idx">[02]</span> Where are you stuck?</h2><span>Pick one to filter ↓</span></div>
 			<TrackGrid essays={essays} filter />
 		</section>
 
 		<section class="section">
-			<div class="section-head"><h2>Recent</h2><a href="/essays/">All essays →</a></div>
+			<div class="section-head"><h2><span class="sec-idx">[03]</span> Recent</h2><a href="/essays/">All essays →</a></div>
 			<EssayList essays={recent} />
 		</section>
 
@@ -54,7 +54,7 @@ const recent = essays.slice(0, 6);
 		</section>
 
 		<section class="section work">
-			<div class="section-head"><h2>Go deeper</h2><a href="/work/">Everything →</a></div>
+			<div class="section-head"><h2><span class="sec-idx">[04]</span> Go deeper</h2><a href="/work/">Everything →</a></div>
 			<div class="offers">
 				<a class="offer main" href="/work/#kortx"><small>For agencies &amp; brands</small><h3>Partner with KORTX</h3><p>Plug into our operating system for media execution, causal measurement and AI-enabled campaign operations.</p><span>See how KORTX works →</span></a>
 				<a class="offer" href="/work/#workshops"><small>For leadership teams &amp; events</small><h3>Keynotes &amp; workshops</h3><p>Working sessions for agency executives, associations and conferences on AI, measurement and operating leverage.</p><span>Ask about dates →</span></a>
@@ -72,17 +72,19 @@ const recent = essays.slice(0, 6);
 	.book { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; }
 	.bh { font: 500 34px/1.1 var(--serif); margin: 10px 0 14px; }
 	.book p { font: 17px/1.55 var(--serif); color: var(--s4); }
-	.book a { font: 500 14px var(--sans); }
+	.book a { font: 500 12.5px var(--mono); text-decoration: none; }
+	.book a:hover { text-decoration: underline; text-underline-offset: 4px; }
 	.work { border-bottom: 0; }
-	.offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-	.offer { border: 1px solid var(--s2); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; transition: transform 0.2s; }
-	.offer:hover { transform: translateY(-3px); }
-	.offer.main { background: var(--fg); color: var(--on); border-color: var(--fg); }
-	.offer small { font: 500 11px var(--mono); opacity: 0.6; }
+	.offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--s2); border-left: 1px solid var(--s2); }
+	.offer { border: 0; border-right: 1px solid var(--s2); border-bottom: 1px solid var(--s2); background: var(--card-bg); padding: 24px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; transition: background 0.15s; }
+	.offer:hover { background: var(--s1); }
+	.offer.main { background: var(--panel-bg); color: var(--panel-fg); box-shadow: inset 0 3px 0 var(--acc); }
+	.offer.main:hover { background: color-mix(in srgb, var(--panel-bg) 92%, var(--fg)); }
+	.offer small { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.65; }
 	.offer h3 { font: 500 23px/1.2 var(--serif); margin: 4px 0; }
-	.offer p { font: 14.5px/1.5 var(--sans); opacity: 0.75; margin: 0 0 8px; }
-	.offer span { margin-top: auto; font: 600 14px var(--sans); }
-	.offer.main span { background: linear-gradient(transparent 60%, var(--acc) 60%); color: var(--on); align-self: flex-start; }
+	.offer p { font: 14.5px/1.55 var(--sans); opacity: 0.78; margin: 0 0 10px; }
+	.offer span { margin-top: auto; font: 600 12px var(--mono); }
+	.offer.main span { background: linear-gradient(transparent 60%, var(--acc) 60%); color: var(--panel-fg); align-self: flex-start; }
 	@media (max-width: 860px) {
 		.hero, .book { grid-template-columns: 1fr; gap: 28px; padding-top: 44px; }
 		.offers { grid-template-columns: 1fr; }
