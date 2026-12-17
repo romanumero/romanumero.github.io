@@ -1,0 +1,103 @@
+---
+title: "Why Most Agency AI Transformations Stall at Month Six"
+description: "Most agency AI initiatives don't fail because people refuse to use the tools. They stall because individual productivity never compounds into operating leverage on the P&L."
+date: 2026-12-16
+track: leadership
+format: essay
+part: 1
+---
+
+import Monday from '@components/Monday.astro';
+import Say from '@components/Say.astro';
+
+Six months after announcing an "AI transformation," most agency CEOs hit the same wall.
+
+The licenses are paid for, people are using the tools, and there's an active `#ai-wins` channel in Slack. Then finance closes the quarter.
+
+Revenue per employee hasn't moved. Delivery hours haven't dropped. Margin didn't budge.
+
+Nobody formally cancels the initiative. The monthly AI meeting just gets pushed a few times, then quietly falls off the calendar.
+
+The transformation didn't fail because people resisted it. It stalled because leadership ran a **tooling rollout** and expected an **operating-model result**.
+
+## The predictable six-month arc
+
+Talk to enough agency founders and presidents, and you start hearing the exact same timeline with different company names swapped in.
+
+- **Month 1: The mandate.** Leadership buys enterprise seats, forms an AI task force, and tells every department head to bring back use cases. Energy is high because nobody has had to change a real workflow yet.
+- **Month 2: Individual wins.** Account managers summarize client calls faster. Strategists clean up rough outlines. Sellers draft follow-up emails in half the time. Everyone genuinely likes the tools. The `#ai-wins` channel looks like proof that transformation is underway.
+- **Month 4: The fragility wall.** A few power users push past chat and build custom tools, saved prompts, or stitched-together automations for real delivery work. One quietly hallucinates a detail on a client deliverable. Another breaks when a platform changes a setting or a rate card moves. Nobody owns uptime, nobody wrote a test suite, and the person who built it already moved on to the next client fire.
+- **Month 6: The P&L check.** Finance asks what the licenses, outside workshops, and committee hours actually bought the business. Because nothing in the core delivery system changed, nobody can point to a single margin line that moved. Conviction cools.
+
+None of that happens because the models aren't smart enough. It happens because of a math mistake most executives don't catch until Month 6.
+
+## Individual productivity doesn't show up on the P&L
+
+Here is the trap: give fifty people a tool that saves twenty minutes a day, and on a whiteboard you just unlocked sixteen hours a day of capacity.
+
+In a real agency, you didn't.
+
+<mark>Saving twenty minutes per person across fifty people feels busy, but it never shows up on your P&L.</mark>
+
+Fragmented time savings don't aggregate into margin. Twenty saved minutes turns into a slightly longer email, one more pass on a deck, another Slack thread, or catching up on admin work that was already behind. Your headcount stays linear with revenue. Your billing structure stays the same. Your cost to launch and run a campaign barely moves.
+
+Operating leverage only appears when you change the **unit economics of a workflow**—removing an entire class of repetitive production work, eliminating downstream rework and make-goods, or letting the same senior team handle meaningfully more volume without burning out.
+
+Chat licenses don't do that. Redesigned workflows backed by real software do.
+
+<Say instead="We want 80% of the agency using AI tools every week.">We are cutting campaign setup and QA hours per launch by 40% while reducing pre-launch errors.</Say>
+
+Look at the difference between those two goals. The first measures tool usage and stops at Month 2. The second forces you to look at your actual delivery system, pick a bottleneck, change how work moves, and measure whether the business got better.
+
+## Four missing pieces behind every stall
+
+When an agency stalls at Month 6, it's almost never missing a better model. It's missing four pieces of operating infrastructure.
+
+| | Tooling rollout (stalls at Month 6) | Operating-model redesign (compounds) |
+|---|---|---|
+| **Primary metric** | Seat adoption, prompts shared | Hours per workflow, error rate, revenue per head |
+| **Where work lives** | Personal chats, custom GPTs, prompt docs | Production software, shared data contracts, deterministic gates |
+| **Ownership** | Rotating "AI committee" or volunteer champion | Single named owner with engineering & maintenance backing |
+| **Quality control** | Human double-checking every output by hand | Automated checks, eval sets, and clear escalation rules |
+| **Where freed time goes** | Absorbed into busywork | Explicitly reinvested into senior client strategy, capacity, or R&D |
+
+Dig into those four gaps, and you can see why enthusiasm alone hits a ceiling:
+
+**1. No P&L metric tied to a specific workflow.** If you can't name the exact recurring task you're compressing—and what it costs in hours or errors today—you have no way to prove progress when the novelty wears off. Start by [scoring recurring workflows](/essays/which-agency-workflow-should-you-automate-first/) before buying another tool.
+
+**2. No engineering bridge from experiment to production.** Letting non-technical teams build their own prototypes and skills is a huge unlock for discovering how work really gets done. But as I wrote in [Easy to Build, Hard to Run](/essays/easy-to-build-hard-to-run/), instructions aren't controls. If there is no engineering team to pull deterministic rules out of prompts, wire them to live data, and build [real evaluation suites](/essays/vibes-are-not-a-test-suite/) around the AI steps, your best ideas stay stuck as fragile personal hacks.
+
+**3. No named owner—and no maintenance budget.** Committees are great at generating slide decks and terrible at keeping production systems running. Platforms change APIs, clients add exceptions, and models drift. Without one person accountable for keeping a workflow healthy—and budget to maintain it—every automation decays until people quietly stop trusting it and return to the old way. (And as we've learned the hard way, [getting people to stay on a new process](/essays/technology-is-the-easy-part/) is harder than building it in the first place.)
+
+**4. No plan for where the freed hours go.** Even when an automated workflow genuinely gives a team ten hours a week back, those hours evaporate unless leadership decides in advance what replaces them. At KORTX, the goal of automating production work isn't to win a race to the bottom on fees—it's to fund senior talent and give experienced teams the room to do the [client preparation and strategy work](/essays/nobody-has-ever-thanked-us-for-a-dashboard/) that actually retains accounts.
+
+## The honest fork in the road
+
+This is the conversation most agency CEOs avoid in Month 1 and get forced into by Month 6.
+
+Moving from "everyone has a chat license" to real operating leverage requires software engineering, product management, clean data architecture, testing discipline, and permanent maintenance. That is a real capital allocation decision, not a side project for a sharp account director who likes prompting on weekends.
+
+Once you see that clearly, there are only two viable paths:
+
+1. **Build it for real.** Commit dedicated engineering and product headcount, put an executive architect over the operating system, treat internal workflows like production software, and measure the R&D budget against margin expansion and capacity.
+2. **Partner for the operating layer.** Keep your capital, leadership attention, and hiring focused on what wins and retains your clients—strategy, creative, and senior relationships—and plug into an operating partner that has already absorbed the engineering and maintenance bill.
+
+The expensive place to sit is the middle: spending real money on licenses, consultants, and half-built internal tools without enough engineering depth to ever make them reliable.
+
+<mark>You can't transform a services business on chat licenses and a monthly committee meeting.</mark>
+
+## What getting past Month 6 actually looks like
+
+Getting past Month 6 is less glamorous than Month 1. There are fewer flashy demos in Slack and more unglamorous work: standardizing data inputs, turning informal handoffs into software gates, writing regression tests, and retiring old workflows so teams aren't maintaining two ways of working.
+
+It's slower at the start. It also actually shows up on your P&L.
+
+If your agency is six months into an AI push and wondering why the numbers haven't moved, don't buy another tool and don't schedule another workshop. Look at the operating model underneath it.
+
+<Monday>
+1. Pull the last 90 days of AI spend and internal projects into two columns: **individual helpers** (chat, meeting notes, drafting) and **workflow changes** tied to hours, capacity, or error reduction.
+2. Disband the general "AI committee" mandate. Pick **two high-frequency workflows** and put one executive owner's name next to each, with a baseline metric before you touch anything.
+3. Ask the build-vs-maintain question out loud for both: who will engineer the deterministic rules, write the tests, and fix it when a platform changes six months from now?
+4. Decide explicitly where freed hours will be reinvested—higher account capacity per pod, deeper senior client prep, or margin—before you expect the team to care about saving time.
+5. Be honest about the capital required: commit real engineering capacity to the systems that differentiate you, and stop trying to DIY the operating infrastructure you'd be better off partnering for.
+</Monday>
