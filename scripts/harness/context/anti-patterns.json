@@ -1,0 +1,37 @@
+{
+	"$note": "Hard-failed by the Gate A linter. banned_phrases match case-insensitively on word boundaries (apostrophes normalized). banned_emoji are hard fails anywhere. bait_patterns are engagement-bait phrases. max_short_paras: more than this many consecutive single-sentence paragraphs (separated by blank lines) = bro-etry fail.",
+	"banned_phrases": [
+		"delve",
+		"tapestry",
+		"game-changer",
+		"game changer",
+		"unlock",
+		"supercharge",
+		"revolutionize",
+		"landscape",
+		"in today's fast-paced",
+		"let's dive in",
+		"lets dive in",
+		"here's the truth",
+		"heres the truth",
+		"buckle up",
+		"unpopular opinion",
+		"it's not about",
+		"the world of",
+		"seamless"
+	],
+	"$note2": "'leverage' is deliberately NOT banned: 'operating leverage' is a signature Damon Henry term.",
+	"banned_emoji": ["🚀", "🔥", "💡", "👇", "🧵", "😄", "🎯", "📌", "✅", "💰", "⚡", "📈"],
+	"bait_patterns": [
+		"agree? comment",
+		"comment yes",
+		"comment below",
+		"drop a",
+		"let me know in the comments",
+		"who agrees",
+		"sound good? let me know",
+		"what do you think? 👇",
+		"tag someone"
+	],
+	"max_short_paras": 4
+}

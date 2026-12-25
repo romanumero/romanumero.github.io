@@ -1,0 +1,10 @@
+{
+	"$note": "Content radar sources (private copy lives in ~/Labs/damonhenry-drafts/harness/context/radar.json). Types: rss {url, limit}, hn {author | query, limit}, github {user, limit}, linkedin-file (no spec; drop saved 'Recent Activity' pages into harness/radar/inbox-linkedin/<handle>.html from your own browser session). Set enabled:false to pause a source.",
+	"sources": [
+		{ "id": "li:example", "type": "linkedin-file", "name": "Example operator (saved pages)", "handle": "example", "enabled": false },
+		{ "id": "hn:agency-ai", "type": "hn", "name": "HN: agency + AI stories", "query": "AI agency", "limit": 8, "enabled": true },
+		{ "id": "rss:searchengineland", "type": "rss", "name": "Search Engine Land", "url": "https://www.searchenginejournal.com/feed/", "limit": 8, "enabled": true },
+		{ "id": "rss:adexchanger", "type": "rss", "name": "AdExchanger", "url": "https://www.adexchanger.com/feed/", "limit": 8, "enabled": true },
+		{ "id": "gh:anthropics", "type": "github", "name": "anthropics releases", "user": "anthropics", "limit": 5, "enabled": true }
+	]
+}

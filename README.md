@@ -73,6 +73,9 @@ draft: false
 | `npm run dev` | Local preview at http://localhost:4321 |
 | `npm run new "Title"` | Create a private draft (in the drafts repo) |
 | `npm run publish <slug>` | Move a draft onto the site |
+| `npm run harness <slug>` | Distribution pack (LinkedIn/X/IG/Notes + visuals) — see `scripts/harness/README.md` |
+| `npm run harness:metrics add <slug>` | Log post metrics for winner promotion |
+| `npm run harness:radar -- run` | Poll monitored people/feeds for content ideas |
 | `npm run build` | Build the site into `dist/` |
 
 In Superset workspaces, setup installs dependencies automatically and **Run** starts the dev server on a free port (see `.superset/`).

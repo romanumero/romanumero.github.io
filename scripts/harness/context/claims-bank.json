@@ -1,0 +1,8 @@
+{
+	"$note": "Grounding whitelist. The model may only use numbers from atom.verified_numbers_in_source (extracted from the source piece) or the digit strings in this bank. The Gate A linter extracts every number from generated text and fails on anything not in the union.",
+	"claims": [
+		{ "id": "agencies-2014", "text": "350+ agencies partnered since 2014", "numbers": ["350", "2014"] },
+		{ "id": "managed-media", "text": "$300M+ in managed media", "numbers": ["300"] },
+		{ "id": "book", "text": "Book: Engineering the Modern Agency", "numbers": [] }
+	]
+}
