@@ -21,7 +21,7 @@ export default function App() {
 		let cancelled = false;
 		const load = async () => {
 			try {
-				const r = await fetch('/harness/api/health', { signal: AbortSignal.timeout(8000) });
+				const r = await fetch('/api/health', { signal: AbortSignal.timeout(8000) });
 				const data = (await r.json()) as Health;
 				if (!cancelled) {
 					setHealth(data);

@@ -1,8 +1,9 @@
 // Content harness web server — Hono on Node.
 //
 // Phase 0: health endpoint + static serving of the built web app.
-// Everything is mounted under the /harness prefix to match
-// `tailscale serve --set-path /harness http://127.0.0.1:8787`.
+// Routes are ROOT-MOUNTED: `tailscale serve --set-path /harness` STRIPS the
+// /harness prefix before forwarding, so the app must serve at /. The tailnet
+// URL stays https://<host>.ts.net/harness (→ upstream /).
 //
 // Bind: 127.0.0.1 only (Tailscale serve is the sole entry point; the box is
 // public and vLLM runs on :8002 — never expose 0.0.0.0).
@@ -20,7 +21,6 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const WEB_DIST =
 	[path.resolve(here, '../web/dist'), path.resolve(here, '../../web/dist')].find((p) => fs.existsSync(p)) ??
 	path.resolve(here, '../web/dist');
-const BASE = process.env.HARNESS_WEB_BASE || '/harness';
 const HOST = process.env.HARNESS_WEB_HOST || '127.0.0.1';
 const PORT = Number(process.env.HARNESS_WEB_PORT || 8787);
 const VLLM_BASE_URL = process.env.HARNESS_LLM_BASE_URL || 'http://localhost:8002/v1';
@@ -37,7 +37,7 @@ const CHROME_CANDIDATES = [
 ];
 
 const TAILNET_HOSTNAME = process.env.HARNESS_WEB_TAILNET_HOSTNAME || 'romanumero-lambda.tail61d873.ts.net';
-const APP_URL = `https://${TAILNET_HOSTNAME}${BASE}`;
+const APP_URL = `https://${TAILNET_HOSTNAME}/harness`; // tailnet path (serve strips it upstream)
 
 async function vllmHealth() {
 	const models: string[] = [];
@@ -68,7 +68,7 @@ function draftsRepoHealth() {
 
 const app = new Hono();
 
-app.get(`${BASE}/api/health`, async (c) => {
+app.get('/api/health', async (c) => {
 	const [vllm, drafts] = await Promise.all([vllmHealth(), Promise.resolve(draftsRepoHealth())]);
 	const health: Health = {
 		server: { uptimeSec: Math.round(process.uptime()), queueDepth: 0 },
@@ -80,7 +80,7 @@ app.get(`${BASE}/api/health`, async (c) => {
 	return c.json(health);
 });
 
-// ---------- static: built web app under BASE/ ----------
+// ---------- static: built web app at / ----------
 const MIME: Record<string, string> = {
 	'.html': 'text/html; charset=utf-8',
 	'.js': 'text/javascript; charset=utf-8',
@@ -94,9 +94,9 @@ const MIME: Record<string, string> = {
 	'.map': 'application/json',
 };
 
-app.get(`${BASE}/*`, (c) => {
-	const raw = c.req.path.slice(BASE.length) || '/';
-	const rel = raw === '/' ? 'index.html' : raw.replace(/^\//, '');
+app.get('*', (c) => {
+	if (c.req.path.startsWith('/api/')) return c.notFound();
+	const rel = c.req.path === '/' ? 'index.html' : c.req.path.replace(/^\//, '');
 	// traversal guard: resolve and confirm we stay inside WEB_DIST
 	const file = path.resolve(WEB_DIST, rel);
 	if (file !== WEB_DIST && !file.startsWith(WEB_DIST + path.sep)) return c.notFound();
@@ -112,9 +112,7 @@ app.get(`${BASE}/*`, (c) => {
 	return c.body(new Uint8Array(fs.readFileSync(index)), 200, { 'content-type': MIME['.html'] });
 });
 
-app.get(`${BASE}`, (c) => c.redirect(`${BASE}/`));
-
 serve({ fetch: app.fetch, port: PORT, hostname: HOST }, (info) => {
-	console.log(`[harness-web] listening on http://${HOST}:${info.port} (base ${BASE})`);
-	console.log(`[harness-web] tailnet: ${APP_URL} (via tailscale serve --set-path ${BASE})`);
+	console.log(`[harness-web] listening on http://${HOST}:${info.port} (root-mounted; tailscale serve --set-path /harness strips the prefix)`);
+	console.log(`[harness-web] tailnet: ${APP_URL}`);
 });
