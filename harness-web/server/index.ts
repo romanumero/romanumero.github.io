@@ -1,13 +1,21 @@
 // Content harness web server — Hono on Node.
 //
 // Phase 0: health endpoint + static serving of the built web app.
-// Routes are ROOT-MOUNTED: `tailscale serve --set-path /harness` STRIPS the
-// /harness prefix before forwarding, so the app must serve at /. The tailnet
-// URL stays https://<host>.ts.net/harness (→ upstream /).
+//
+// Path model (verified against this tailnet):
+// - Tailscale serve is configured with `--set-path /harness` and STRIPS the
+//   /harness prefix before forwarding: browser /harness → upstream /,
+//   browser /harness/assets/x → upstream /assets/x.
+// - The browser, however, requests absolute URLs. Anything that doesn't start
+//   with /harness/ on the ts.net hostname goes to the `/` handler (Open WebUI
+//   on :8080) → 404. So the built app MUST use /harness/ absolute URLs
+//   (Vite base '/harness/', fetches to /harness/api/...).
+// - Therefore this app is mounted at BOTH / (what serve forwards after
+//   stripping) and /harness (direct/local access, e.g. 127.0.0.1:8787/harness/).
 //
 // Bind: 127.0.0.1 only (Tailscale serve is the sole entry point; the box is
 // public and vLLM runs on :8002 — never expose 0.0.0.0).
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import { serve } from '@hono/node-server';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -66,21 +74,10 @@ function draftsRepoHealth() {
 	return { path: DRAFTS_DIR, isGitRepo, uncommitted };
 }
 
-const app = new Hono();
+// ---------- inner app: static only (mounted at / and /harness below) ----------
+const inner = new Hono();
 
-app.get('/api/health', async (c) => {
-	const [vllm, drafts] = await Promise.all([vllmHealth(), Promise.resolve(draftsRepoHealth())]);
-	const health: Health = {
-		server: { uptimeSec: Math.round(process.uptime()), queueDepth: 0 },
-		vllm,
-		renderer: { chromePath: CHROME_CANDIDATES.find((p) => fs.existsSync(p)) ?? null },
-		draftsRepo: drafts,
-		tailnet: { hostname: TAILNET_HOSTNAME, appUrl: APP_URL },
-	};
-	return c.json(health);
-});
-
-// ---------- static: built web app at / ----------
+// static: built web app at the mount root
 const MIME: Record<string, string> = {
 	'.html': 'text/html; charset=utf-8',
 	'.js': 'text/javascript; charset=utf-8',
@@ -94,9 +91,15 @@ const MIME: Record<string, string> = {
 	'.map': 'application/json',
 };
 
-app.get('*', (c) => {
-	if (c.req.path.startsWith('/api/')) return c.notFound();
-	const rel = c.req.path === '/' ? 'index.html' : c.req.path.replace(/^\//, '');
+inner.get('*', (c) => {
+	// The app is mounted at both / and /harness. Requests can arrive via the /
+	// mount with the /harness prefix still in the path (the / mount's wildcard
+	// wins the route conflict) — normalize before looking anything up.
+	let p = c.req.path;
+	if (p === '/harness') p = '/';
+	else if (p.startsWith('/harness/')) p = p.slice('/harness'.length);
+	if (p.startsWith('/api/')) return c.notFound();
+	const rel = p === '/' ? 'index.html' : p.replace(/^\//, '');
 	// traversal guard: resolve and confirm we stay inside WEB_DIST
 	const file = path.resolve(WEB_DIST, rel);
 	if (file !== WEB_DIST && !file.startsWith(WEB_DIST + path.sep)) return c.notFound();
@@ -107,12 +110,30 @@ app.get('*', (c) => {
 	// SPA fallback
 	const index = path.join(WEB_DIST, 'index.html');
 	if (!fs.existsSync(index)) {
-		return c.text(`harness-web: web app not built yet. Run: cd harness-web && npm run build:web`, 503);
+		return c.text('harness-web: web app not built yet. Run: cd harness-web && npm run build:web', 503);
 	}
 	return c.body(new Uint8Array(fs.readFileSync(index)), 200, { 'content-type': MIME['.html'] });
 });
 
+// ---------- outer app: exact API routes at both prefixes, then static mounts ----------
+const app = new Hono();
+const healthHandler = async (c: Context) => {
+	const [vllm, drafts] = await Promise.all([vllmHealth(), Promise.resolve(draftsRepoHealth())]);
+	const health: Health = {
+		server: { uptimeSec: Math.round(process.uptime()), queueDepth: 0 },
+		vllm,
+		renderer: { chromePath: CHROME_CANDIDATES.find((p) => fs.existsSync(p)) ?? null },
+		draftsRepo: drafts,
+		tailnet: { hostname: TAILNET_HOSTNAME, appUrl: APP_URL },
+	};
+	return c.json(health);
+};
+app.get('/api/health', healthHandler);
+app.get('/harness/api/health', healthHandler);
+app.route('/', inner);
+app.route('/harness', inner);
+
 serve({ fetch: app.fetch, port: PORT, hostname: HOST }, (info) => {
-	console.log(`[harness-web] listening on http://${HOST}:${info.port} (root-mounted; tailscale serve --set-path /harness strips the prefix)`);
-	console.log(`[harness-web] tailnet: ${APP_URL}`);
+	console.log(`[harness-web] listening on http://${HOST}:${info.port} (mounted at / and /harness)`);
+	console.log(`[harness-web] tailnet: ${APP_URL} (serve --set-path /harness strips the prefix upstream)`);
 });

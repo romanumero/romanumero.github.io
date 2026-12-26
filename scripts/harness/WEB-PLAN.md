@@ -12,7 +12,7 @@
 | Build | Vite + TypeScript, app-local (does not touch the Astro site) | Separate build; output served by Hono |
 | Styling | Tailwind v4 (fresh, app-local) + Omarchy tokens ported from `src/styles/global.css` | Astro site stays custom-CSS; no cross-contamination |
 | DB | **No Postgres** (yet) | see below |
-| Access | `tailscale serve --bg --set-path /harness http://127.0.0.1:8787` | Tailscale identity is the gate; never bind 0.0.0.0 (public GPU box, vLLM on :8002). Root `/` is already proxied to :8080 (Open WebUI), so the app lives at `https://romanumero-lambda.tail61d873.ts.net/harness`. **`--set-path` STRIPS the prefix upstream** — the app must be root-mounted (Hono routes + Vite `base: '/'`); the tailnet path stays `/harness` |
+| Access | `tailscale serve --bg --set-path /harness http://127.0.0.1:8787` | Tailscale identity is the gate; never bind 0.0.0.0 (public GPU box, vLLM on :8002). Root `/` is already proxied to :8080 (Open WebUI), so the app lives at `https://romanumero-lambda.tail61d873.ts.net/harness`. **Path model:** serve STRIPS the `/harness` prefix upstream, but the browser requests absolute URLs — anything not under `/harness/` hits Open WebUI. So: Vite `base: '/harness/'` + client fetches `/harness/api/…`, and the Hono server mounts the app at **both** `/` (what serve forwards) and `/harness` (direct local access) |
 | Process | systemd user service | Survives reboots; auto-restart |
 
 ## Why no Postgres (yet)
