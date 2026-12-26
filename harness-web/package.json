@@ -1,0 +1,42 @@
+{
+  "name": "harness-web",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Content harness web UI — Hono server + React 19/Vite frontend (ui-sdk behaviors). See scripts/harness/WEB-PLAN.md.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "build": "vite build && tsc -p tsconfig.json",
+    "build:web": "vite build",
+    "start": "node dist/server/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p web/tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "hono": "^5.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.0.0"
+  },
+  "allowScripts": {
+    "esbuild": "true",
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true
+  }
+}

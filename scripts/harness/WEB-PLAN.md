@@ -7,12 +7,12 @@
 
 | Piece | Choice | Notes |
 |---|---|---|
-| Server | Hono 5 (stable) on Node 22 via `@hono/node-server` | Node 22.23.1 present; Hono runs natively |
-| UI | React 19 + `@ui-sdk/react` + `@ui-sdk/core` (ui-sdk.dev, Vercel Labs) | Repo already has React 19.3.0 (ui-sdk needs 19+). `@ui-sdk/react` is beta — it's a behavior library (popups, listbox/combobox, selection, stick-to-bottom, virtualizer, color-scheme, preferences, shortcuts), not a component kit: we compose our own components and use ui-sdk for a11y/keyboard/focus behavior |
+| Server | Hono 5 (stable) on Node 22 via `@hono/node-server@^2.2` | Node 22.23.1 present; Hono runs natively. Note: `@hono/node-server@1.x` pins hono `^4` — Hono 5 needs node-server 2.x |
+| UI | React 19 + `@ui-sdk/react` + `@ui-sdk/core` (ui-sdk.dev, Vercel Labs), pinned at `0.1.0-beta.26` | Repo already has React 19.3.0 (ui-sdk needs 19+; also requires `@types/react >= 19.2.10`). It's a behavior library (popups, listbox/combobox, selection, stick-to-bottom, virtualizer, color-scheme, preferences, shortcuts), not a component kit: we compose our own components and use ui-sdk for a11y/keyboard/focus behavior |
 | Build | Vite + TypeScript, app-local (does not touch the Astro site) | Separate build; output served by Hono |
 | Styling | Tailwind v4 (fresh, app-local) + Omarchy tokens ported from `src/styles/global.css` | Astro site stays custom-CSS; no cross-contamination |
 | DB | **No Postgres** (yet) | see below |
-| Access | `tailscale serve --bg` → HTTPS on `127.0.0.1:8787` | Tailscale identity is the gate; never bind 0.0.0.0 (public GPU box, vLLM on :8002) |
+| Access | `tailscale serve --bg --set-path /harness http://127.0.0.1:8787` | Tailscale identity is the gate; never bind 0.0.0.0 (public GPU box, vLLM on :8002). Root `/` is already proxied to :8080, so the app lives at `https://romanumero-lambda.tail61d873.ts.net/harness` |
 | Process | systemd user service | Survives reboots; auto-restart |
 
 ## Why no Postgres (yet)

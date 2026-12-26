@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Omarchy tokens (ported from the site's src/styles/global.css). Dark-first. */
+:root {
+	--bg: #0f1115;
+	--s1: #161920;
+	--s2: #282d38;
+	--s3: #8891a2;
+	--s4: #c4cad6;
+	--fg: #eef0f4;
+	--on: #0f1115;
+	--acc: #f5d547;
+	--acc-ink: #0f1115;
+	--mark: rgb(245 213 71 / 0.24);
+	--card-bg: #13161c;
+	--r-sm: 2px;
+	--r-md: 3px;
+	--r-lg: 4px;
+	color-scheme: dark;
+}
+
+:root.light {
+	--bg: #f4f2ee;
+	--s1: #eae7e0;
+	--s2: #cbc6bc;
+	--s3: #68635b;
+	--s4: #3f3c37;
+	--fg: #161614;
+	--on: #f4f2ee;
+	--acc: #ffe14d;
+	--acc-ink: #161614;
+	--mark: #ffe14d;
+	--card-bg: transparent;
+	color-scheme: light;
+}
+
+html,
+body {
+	background: var(--bg);
+	color: var(--fg);
+}
