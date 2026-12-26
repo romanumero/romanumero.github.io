@@ -164,9 +164,11 @@ New items are deduped, batch-sent to the LLM with `icp-angles.md`, and kept only
 | v0.3 — Winner Loop & Video | metrics.jsonl, winners, `--video` YouTube pack | ✅ |
 | v0.4 — Multi-model & Radar | backend abstraction, `--compare`, radar sources + digest | ✅ |
 
-## Known sharp edges
+## New session?
 
-- Session handoffs and local state (packs, winner flags, radar data, test results) live in the private drafts repo: `~/Labs/damonhenry-drafts/harness/HANDOFF.md` — read it first in a new session.
+Local state (packs, winner flags, radar data, verified test results, open items) lives in the private drafts repo — read `~/Labs/damonhenry-drafts/harness/HANDOFF.md` first.
+
+## Known sharp edges
 
 - Qwen thinking mode: if you switch to a thinking-first local model, set `HARNESS_LLM_MAX_TOKENS` ≥ 16384 or keep thinking off — the thinking budget is deducted from the completion budget.
 - The judge is a strict editor by design; expect occasional full-pack rework on trickier sources. That's the cost of zero-slop, and it's visible in `review.md`.
